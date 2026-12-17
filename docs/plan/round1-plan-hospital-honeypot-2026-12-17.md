@@ -9,7 +9,7 @@
 Background: novelty + legal line in `ai-swarm-honeypot-review-2026-12-17.md`; why hospitals + the AI-run design in `sector-check-hospitals-vs-grid-2026-12-17.md`.
 
 ## Risk to manage: points that usually need evidence
-Judges use the same rubric in Round 1. Without a prototype we must still earn:
+Judges use the same rubric in Round 1. (Checked Dec 17: the Use & Validation descriptor asks for concepts that are "sound, well-reasoned, and justified" with "relevant and realistic" methods, not test results, so concept-only fits. See `../round1-submission-checklist.md`.) Without a prototype we must still earn:
 - **Use & Validation of SI Concepts (20):** we answer with (a) published results that prove each piece works (table below), (b) a clear test plan with the exact numbers we will report at Regionals, and (c) our own hand-worked example of one attack session.
 - **Video (10):** the rules say "a video demonstration of the technology solution" [Challenge page]. We show a **clickable mockup** of the defender dashboard and an **animated walkthrough** of one attack, labelled honestly as a concept, not a working tool.
 - Never call it built or tested. "Students must not fabricate data" [Rules]. Every number we show is either cited from a paper or labelled as a planned target.
