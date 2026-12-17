@@ -1,0 +1,10 @@
+# Docs
+
+| File | What |
+|---|---|
+| [`SPEC.md`](SPEC.md) | Deliverables, deadlines, rubric. Check every deliverable against it before Dec 23 |
+| [`plan/round1-plan-hospital-honeypot-2026-12-17.md`](plan/round1-plan-hospital-honeypot-2026-12-17.md) | **The current plan:** parts, owners, days, experiment |
+| [`plan/ai-swarm-honeypot-review-2026-12-17.md`](plan/ai-swarm-honeypot-review-2026-12-17.md) | Novelty check on the tracing idea + the legal line (section 2) |
+| [`plan/sector-check-hospitals-vs-grid-2026-12-17.md`](plan/sector-check-hospitals-vs-grid-2026-12-17.md) | Why hospitals, and the AI-run (adaptive) update with the lure checker |
+
+Earlier ideas and the Neighborhood Energy Agent are archived in the old repo, `TripleB384/Si-Presidential-challenge-`.
