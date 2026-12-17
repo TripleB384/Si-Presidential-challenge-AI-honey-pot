@@ -4,7 +4,7 @@ Our team's entry for the **Presidential SI Challenge 2026–27** (High School, T
 
 An AI defender runs a fake hospital system. It watches AI attack swarms live, writes new lures to make them give themselves away, and gives a small hospital a plain-English report that the FBI, CISA, Health-ISAC and the AI company can act on. Everything is passive and stays inside our own decoy.
 
-**Submission: Dec 23, 2026, 5:00 PM ET (our target: 12 PM ET).** Plan: [docs/plan/round1-plan-hospital-honeypot-2026-12-17.md](docs/plan/round1-plan-hospital-honeypot-2026-12-17.md). Rules and rubric: [docs/SPEC.md](docs/SPEC.md).
+**Submission: Dec 23, 2026, 5:00 PM ET (our target: 12 PM ET).** Round 1 is a proof of concept (PDF + video, no prototype). Plan: [docs/plan/round1-plan-hospital-honeypot-2026-12-17.md](docs/plan/round1-plan-hospital-honeypot-2026-12-17.md). Rules and rubric: [docs/SPEC.md](docs/SPEC.md).
 
 ## Where things go
 
