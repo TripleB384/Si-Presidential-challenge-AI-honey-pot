@@ -5,7 +5,7 @@ Full rules summary with quotes (compiled Dec 4, 2026): old repo `TripleB384/Si-P
 
 **Project:** AI-run honeypot for hospitals (picked Dec 17, 2026; replaces Neighborhood Energy Agent). Plan: `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
 
-**Status (Dec 17, 2026):** Registered ✅ (check whether the project title must be updated [TBD]). Forms done ✅. Decoy, agents, tracer not started.
+**Status (Dec 17, 2026):** Registered ✅ (check whether the project title must be updated [TBD]). Forms done ✅. Round 1 = concept only (no prototype); build starts after Dec 23.
 
 # Deliverables
 
@@ -14,7 +14,7 @@ Full rules summary with quotes (compiled Dec 4, 2026): old repo `TripleB384/Si-P
 | Registration | Dec 18, 2026, 5:00 PM ET | Team Leader registers the team | [x] |
 | Consent and media forms | With registration | One per student, plus the Team Leader's adult form | [x] |
 | Pick the project | Dec 17 | AI-run honeypot for hospitals | [x] |
-| Working tool + test results | Dec 20 (our deadline, numbers frozen) | Numbers for "Use and Validation" (see rubric) | [ ] |
+| Concept evidence + mockup (no prototype in Round 1) | Dec 20 (our deadline) | Numbers for "Use and Validation" (see rubric) | [ ] |
 | Written PDF | **Dec 23, 2026, 5:00 PM ET** | One PDF, ≤30 MB, ≤10 pages + title page, 12-pt font or larger. Sections: Title, Summary (≤1 page), Objective, Solution, Safety, **Research Supporting the Novel Approach**, Learning Achievements, Next Steps, References & Acknowledgements. Cite every tool and source. Include a no-password link to the video. | [ ] |
 | Video | **Dec 23, 2026, 5:00 PM ET** | One video, ≤4 min (judges stop at 4:00), ≤300 MB. A demo of the tool, made by team members. | [ ] |
 | AI-use disclosure | Inside the PDF | List every AI/SI tool used, including Claude, and how we checked its outputs. Skipping this can get us disqualified. | [ ] |
@@ -29,9 +29,9 @@ Eligibility screen first: **novel** and **nationwide impact**. Failing either on
 |---|---|---|
 | Research Supporting Novelty | 15 (1st tie-break) | Novelty table: Decoy, Trace, Shibboleth, Who Owns This Agent, Talos, DICOMHawk; our gap = AI-run, AI-agent-aimed, hospital, lure checker |
 | Challenge Definition & National Relevance | 10 | Anthropic Aug 2025 Claude Code extortion of 17 orgs incl. healthcare; HHS OCR breach portal numbers [TBD] |
-| SI Solution | 20 (2nd tie-break) | AI defender that watches live, guesses the model, and writes new lures; shown in the demo |
+| SI Solution | 20 (2nd tie-break) | AI defender that watches live, guesses the model, and writes new lures; shown in a clickable mockup + walkthrough |
 | Process & Learning | 15 | What we tried, what failed, and what we changed, including the energy pivot (archived in the old repo `TripleB384/Si-Presidential-challenge-`) |
-| Use & Validation of SI Concepts | 20 | Canary pickups: adaptive vs fixed lures; time/tokens wasted; AI-vs-human and model-guess accuracy; lures blocked |
+| Use & Validation of SI Concepts | 20 | Round 1: cited feasibility results from papers + Round 2 test plan + hand-worked example. Round 2: canary pickups adaptive vs fixed, etc. |
 | Safety | 10 | Synthetic patients only, own sandbox, passive only, plain-code lure checker blocks hack-back lures |
 | Video Quality | 10 | Clear demo under 4 minutes |
 

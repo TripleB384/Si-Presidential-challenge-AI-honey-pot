@@ -1,6 +1,6 @@
 # AI-swarm honeypot with attacker tracing: tough review + Round 1 plan (Dec 17, 2026)
 
-> **Update Dec 17:** Isaac picked **hospitals**, not water. Sections 1 (novelty) and 2 (legal line) still apply. The water-specific demo and schedule in section 3 are replaced by `round1-plan-hospital-honeypot-2026-12-17.md`.
+> **Update Dec 17:** Isaac picked **hospitals**, not water. Sections 1 (novelty) and 2 (legal line) still apply. The water-specific demo and schedule in section 3 are replaced by `round1-plan-hospital-honeypot-2026-12-17.md` (Round 1 is now concept only, no prototype).
 
 **Idea under review.** FAU professors suggested an AI-swarm honeypot that wastes attacking agents' tokens. Isaac's addition: the honeypot plants traps (canary tokens, beacons, prompt injection aimed at the attacking agent) that reveal where the swarm comes from, so authorities can track down who did it.
 
