@@ -3,9 +3,9 @@
 Official pages: [Rules](https://orise.orau.gov/si-challenge/complete-the-challenge/rules.html) · [Guidebook](https://orise.orau.gov/si-challenge/documents/guidebook.pdf) · [Scoring guides](https://orise.orau.gov/si-challenge/resources/scoring-guides.html) · [FAQ](https://orise.orau.gov/si-challenge/resources/faq.html)
 Full rules summary with quotes (compiled Dec 4, 2026): old repo `TripleB384/Si-Presidential-challenge-`, `archive/early-ideas/problem-scrape/00_rules/rules_summary.md`.
 
-**Project:** TRIAGE (Trap, Reveal, Identify, Attribute, Guard, Escalate), an AI-run honeypot for hospitals (picked Dec 17, 2026; replaces Neighborhood Energy Agent). Plan: `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
+**Project:** TRIAGE (Trap, Reveal, Identify, Attribute, Guard, Escalate), an AI-run honeypot for hospitals (picked Dec 17, 2026; replaces Neighborhood Energy Agent). Plan: `round-1/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
 
-**Status (Dec 17, 2026):** Registered ✅ (check whether the project title must be updated [TBD]). Forms done ✅. Round 1 = concept only (no prototype); build starts after Dec 23.
+**Status (Dec 18, 2026):** Round 1 submitted ✅ (files in `round-1/submitted/`). Now building for Regionals: see `round-2/PLAN.md`.
 
 # Deliverables
 
@@ -40,6 +40,6 @@ Eligibility screen first: **novel** and **nationwide impact**. Failing either on
 - All content must be original and made after Aug 1, 2026.
 - Ignore old orise.orau.gov/ai-challenge/ pages. Those are the 2025–26 rules (Tracks I/II/III).
 
-# Out of scope
+# Round 2 (Regionals)
 
-- Anything after Dec 23 until results come out (Feb 2027).
+Plan, schedule, test and jobs: `round-2/PLAN.md` and `round-2/JOBS.md`. Regional format details are [TBD] until announced.

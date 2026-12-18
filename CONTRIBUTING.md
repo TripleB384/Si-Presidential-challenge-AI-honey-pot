@@ -1,6 +1,6 @@
 # How we work in this repo
 
-Five people (4 students + mentor), six days to Round 1. These rules keep us from overwriting each other.
+Five people (4 students + mentor). These rules keep us from overwriting each other.
 
 ## Branches
 
@@ -12,8 +12,10 @@ Five people (4 students + mentor), six days to Round 1. These rules keep us from
   | `decoy` | `decoy/patient-portal` | `decoy/` |
   | `agents` | `agents/local-swarm-runner` | `agents/` |
   | `tracer` | `tracer/lure-checker` | `tracer/` |
-  | `paper` | `paper/novelty-section` | `paper/`, `docs/` |
-  | `video` | `video/script-v1` | `paper/` |
+  | `round2` | `round2/slides-v1` | `round-2/` |
+  | `docs` | `docs/new-sources` | `docs/` |
+
+- **Never edit `round-1/` or any `code-snapshot/` folder.** They are frozen records.
 
 - **Small PRs.** One PR = one thing that works. Aim for under a day of work. Big PRs are hard to review and cause conflicts.
 - **Stay in your folder.** If you need to change someone else's folder, tell them first.

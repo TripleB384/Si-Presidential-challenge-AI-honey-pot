@@ -4,7 +4,7 @@
 **When:** Mon Dec 21, before voices are recorded.
 
 ## Setup (5 minutes)
-1. Open `mockup/index.html` in Chrome or Safari, with internet on (so the fonts load).
+1. Open `round-1/mockup/index.html` in Chrome or Safari, with internet on (so the fonts load).
 2. Make the window 1920×1080 (or full screen on a 1080p display). Zoom the browser to 100%.
 3. Keep the address bar visible. The look notes say a real browser makes it feel real.
 4. On your Mac: press Cmd+Shift+5, pick "Record Selected Portion", and drag it over the browser window (or use QuickTime: File > New Screen Recording).

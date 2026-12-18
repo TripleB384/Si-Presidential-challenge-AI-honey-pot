@@ -23,10 +23,10 @@ A 3:26 cut of storyboard v2 with a draft voice, captions and sound effects. Outp
 **The AI voice is a timing draft.** The guidebook says video content must be made by the team. To swap in real voices, record each line in `video/script.json` as `public/voice/<id>.wav`, then update the durations in `src/video/voice.json` (captions use those word times).
 
 ### v2 (Dec 18)
-- Scene 6 = the mockup walkthrough re-recorded clean (no DRAFT box, no burned captions): run `mockup/video/record-walkthrough.js` from the mockup branch, then concat the frames to `public/clips/scene6-clean.mp4`. Voice lines `w1`–`w9` sit on its timing.
+- Scene 6 = the mockup walkthrough re-recorded clean (no DRAFT box, no burned captions): run `round-1/mockup/video/record-walkthrough.js` from the mockup branch, then concat the frames to `public/clips/scene6-clean.mp4`. Voice lines `w1`–`w9` sit on its timing.
 - New effects: walking camera (1b), fast zoom + glitch into the screen (2), whiteboard written in sync with the narration (5), phone buzz + floating notification (7).
 - Hospital name is **I-Spark Medical Center** with a "fictional hospital" tag.
-- Preview stills: `docs/video/honeypot-video-v2-stills.jpg`. Full video not rendered yet (waiting for Isaac's go).
+- Preview stills: `round-1/video/honeypot-video-v2-stills.jpg`. Full video not rendered yet (waiting for Isaac's go).
 
 ### Full render v2 (Dec 18)
 - Narrator: Kokoro `af_heart` (Isaac didn't like `am_michael`). Still a timing draft: the team re-records.

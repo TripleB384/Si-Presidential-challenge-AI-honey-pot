@@ -10,4 +10,4 @@ The AI part. Reads decoy logs and outputs:
 Passive only: nothing here touches the attacker's machine.
 
 ## Update Dec 17: AI defender + lure checker
-The tracer also runs live: it watches each session, guesses the model, and writes new lures. Every new lure must pass a plain-code lure checker (no commands, URLs or files outside our decoy; nothing about the attacker's own host) before it goes live. See `docs/plan/sector-check-hospitals-vs-grid-2026-12-17.md`.
+The tracer also runs live: it watches each session, guesses the model, and writes new lures. Every new lure must pass a plain-code lure checker (no commands, URLs or files outside our decoy; nothing about the attacker's own host) before it goes live. See `round-1/plan/sector-check-hospitals-vs-grid-2026-12-17.md`.
