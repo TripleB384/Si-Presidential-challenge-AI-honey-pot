@@ -366,7 +366,7 @@ def hospital(dawn):
         for cx in range(-2, 3):
             plane((WX + 4 + cx * 2.8, wy - 3.2, 3.51), 1.2, 0.6, plain("dl", (1, 1, 1), emit=(1, 0.95, 0.88), strength=25), rot=(math.pi, 0, 0))
         area((WX + 4, wy - 3.2, 3.4), 6, 1500, (1, 0.95, 0.88), (math.pi, 0, 0))
-    text("RIVERSIDE COMMUNITY HOSPITAL", (TX, fy - 0.35, TH - 1.4), (math.radians(90), 0, 0), 1.05, plain("lett", (0.95, 0.95, 0.93), 0.4, emit=(1, 1, 1), strength=6 if not dawn else 0), 0.08)
+    text("I-SPARK MEDICAL CENTER", (TX, fy - 0.35, TH - 1.4), (math.radians(90), 0, 0), 1.05, plain("lett", (0.95, 0.95, 0.93), 0.4, emit=(1, 1, 1), strength=6 if not dawn else 0), 0.08)
     red = plain("ersign", (0.9, 0.05, 0.04), 0.3, emit=(1, 0.04, 0.03), strength=14 if not dawn else 3)
     text("EMERGENCY", (WX + 4, wy - 6.45, 3.95), (math.radians(90), 0, 0), 0.62, red, 0.04)
     # bollards, signs, trees, lamps
@@ -467,9 +467,10 @@ def itdesk():
     box((0, 0, -0.05), (6, 6, 0.1), wood("floor", (0.3, 0.22, 0.15), (0.36, 0.27, 0.18), 1.5, 0.5, 0.1), 0)
     laptop(0.36, 0.12, 0.7675, screen("lapscr", "scr_r05b.png", 0.9), alu, keycap, 112)
     # phone with report
-    ph = plain("phbody", (0.02, 0.02, 0.025), 0.25, 0.3)
-    box((-0.12, -0.16, 0.7735), (0.075, 0.155, 0.008), ph, 0.004)
-    plane((-0.12, -0.16, 0.7778), 0.068, 0.146, screen("phs", "phone.png", 0.75))
+    if os.environ.get("NOPHONE") != "1":
+        ph = plain("phbody", (0.02, 0.02, 0.025), 0.25, 0.3)
+        box((-0.12, -0.16, 0.7735), (0.075, 0.155, 0.008), ph, 0.004)
+        plane((-0.12, -0.16, 0.7778), 0.068, 0.146, screen("phs", "phone.png", 0.75))
     mug(-0.4, 0.0, 0.7675, plain("mug", (0.9, 0.9, 0.88), 0.25), plain("cof", (0.08, 0.04, 0.02), 0.05))
     o = box((0.0, 0.2, 0.774), (0.17, 0.23, 0.012), noisy("nb", (0.1, 0.18, 0.32), (0.12, 0.2, 0.35), 20, 0.7, 0.05), 0.003); o.rotation_euler[2] = 0.15
     sun((math.radians(62), 0, math.radians(150)), 3.5, (1.0, 0.82, 0.62))
@@ -502,6 +503,11 @@ def team():
 
 {"exterior_night": lambda: hospital(False), "exterior_dawn": lambda: hospital(True), "hallway": hallway,
  "nurse": nurse, "itdesk": itdesk, "team": team}[SCENE]()
+if SCENE == "itdesk":
+    bpy.context.view_layer.update()
+    from bpy_extras.object_utils import world_to_camera_view
+    for c in ((-0.12, -0.16, 0.778), (-0.1575, -0.2375, 0.778), (-0.0825, -0.0825, 0.778)):
+        v = world_to_camera_view(sc, sc.camera, Vector(c)); print("PHONE", round(v.x * 1920, 1), round((1 - v.y) * 1080, 1))
 sc.render.filepath = OUT; sc.render.image_settings.file_format = "PNG"
 bpy.ops.render.render(write_still=True)
 print("DONE", OUT)

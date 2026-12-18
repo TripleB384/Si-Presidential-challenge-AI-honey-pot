@@ -6,7 +6,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 SCENE, OUT = argv[0], argv[1]
 SAMPLES = int(argv[2]) if len(argv) > 2 else 64
-TEX = "tex/"
+TEX = "/home/user/b3d/tex/"
 random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -356,8 +356,14 @@ def team():
 
 {"exterior_night": lambda: hospital(False), "exterior_dawn": lambda: hospital(True), "hallway": hallway,
  "nurse": nurse, "itdesk": itdesk, "wb_idea": lambda: whiteboard("wb_r04.png"),
- "wb_deploy": lambda: whiteboard("wb_n08.png"), "team": team}[SCENE]()
+ "wb_deploy": lambda: whiteboard("wb_n08.png"), "wb_blank": lambda: whiteboard("wb_blank.png"), "team": team}[SCENE]()
 
+if SCENE.startswith("wb"):
+    bpy.context.view_layer.update(); from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector as _V
+    for nm, c in (("tl", (-1.3, -0.021, 1.55 + 0.69)), ("tr", (1.3, -0.021, 1.55 + 0.69)), ("br", (1.3, -0.021, 1.55 - 0.69)), ("bl", (-1.3, -0.021, 1.55 - 0.69))):
+        v = world_to_camera_view(sc, sc.camera, _V(c))
+        print("CORNER", nm, round(v.x * 1920, 1), round((1 - v.y) * 1080, 1))
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = "PNG"
 bpy.ops.render.render(write_still=True)
