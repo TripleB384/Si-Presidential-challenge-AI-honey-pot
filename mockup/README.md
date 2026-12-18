@@ -8,7 +8,7 @@ v2 (Dec 18). Four views:
 - **Hospital sees, Defender:** one plain sentence on top saying what's happening, a numbered timeline, four questions an IT person asks (Is it an AI? Are real patients at risk? How long has it been stuck here? Has it taken a marked code?), a plain-English activity feed (raw log lines behind a toggle), and bait ideas stamped BLOCKED or APPROVED by the checker.
 - **Morning report:** the plain-English report the IT person reads at 7 AM, and who gets what (AI company, FBI/CISA, Health-ISAC).
 
-Deep links for screen recording: `index.html?step=4` (steps 1–7), add `&view=login`, `decoy`, `console` or `report`; `&raw=1` shows raw log lines.
+Deep links for screen recording: `index.html?step=4` (steps 1–7), add `&view=login`, `decoy`, `console` or `report`; `&raw=1` shows raw log lines. To try a new hospital name, add `&name=Your%20Name%20Medical%20Center` (or change `NAME` at the top of the script); the short code and marked code update too.
 
 Rules followed (`docs/video/video-look-notes.md`): light mode, no neon, one red accent, one small "Concept mockup" tag. All times and counts are **example data**; the only real numbers are cited (Trace, arXiv 2605.01186).
 
