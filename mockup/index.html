@@ -36,6 +36,8 @@ button,input,select{font:inherit;color:inherit}
 .stepper button{background:#fff;color:var(--ink);border:0;border-radius:4px;padding:5px 12px;cursor:pointer;font-weight:600}
 .stepper button:disabled{opacity:.35;cursor:default}
 .stepper .what{color:#C9D3DB;min-width:300px}
+.fake-strip{background:#FFE9A8;color:#3D2E00;border-bottom:1px solid #E0C46A;padding:7px 18px;font-size:14px}
+.fake-strip b{font-weight:800}
 .tag{position:fixed;left:14px;bottom:12px;z-index:50;background:rgba(22,33,43,.86);color:#fff;font-size:12px;padding:4px 9px;border-radius:3px}
 .view{display:none}
 .view.on{display:block}
@@ -44,12 +46,13 @@ button,input,select{font:inherit;color:inherit}
    DECOY: sign-in page (pattern: hospital remote-access gateway)
    ===================================================================== */
 .login.on{display:flex}
-.login{min-height:calc(100vh - 50px);background:var(--d-bg);font-family:var(--d-font);align-items:center;justify-content:center;padding:30px 16px}
+.login{min-height:calc(100vh - 86px);background:var(--d-bg);font-family:var(--d-font);align-items:center;justify-content:center;padding:30px 16px}
 .l-card{width:420px;max-width:100%;background:#fff;border:1px solid var(--d-line);border-top:4px solid var(--d-teal)}
 .l-brand{padding:22px 26px 6px;display:flex;gap:12px;align-items:center}
 .l-mark{width:38px;height:38px;border-radius:50%;background:var(--d-teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
 .l-brand b{display:block;font-size:17px;color:#1d2a33}
 .l-brand span{font-size:13px;color:#5f6b74}
+.l-brand b span.hname{font-size:inherit;color:inherit}
 .l-form{padding:10px 26px 20px;font-size:14px}
 .l-form label{display:block;margin:12px 0 4px;color:#33414b}
 .l-form input,.l-form select{width:100%;padding:7px 9px;border:1px solid #AEB8BF;border-radius:2px;background:#fff}
@@ -62,7 +65,7 @@ button,input,select{font:inherit;color:inherit}
 /* =====================================================================
    DECOY: imaging worklist (pattern: PACS / radiology worklist)
    ===================================================================== */
-.decoy{background:var(--d-bg);min-height:calc(100vh - 50px);font-family:var(--d-font);font-size:12.5px;color:#1f2a32}
+.decoy{background:var(--d-bg);min-height:calc(100vh - 86px);font-family:var(--d-font);font-size:12.5px;color:#1f2a32}
 .d-top{background:linear-gradient(var(--d-head),var(--d-head2));color:#fff;display:flex;align-items:center;padding:0 12px;height:38px;gap:12px}
 .d-top .mk{width:22px;height:22px;border-radius:50%;background:var(--d-teal);display:grid;place-items:center;font-weight:700;font-size:12px}
 .d-top b{font-size:13.5px;font-weight:600}
@@ -73,7 +76,7 @@ button,input,select{font:inherit;color:inherit}
 .d-bar b{font-size:13px}
 .d-bar .chip{border:1px solid var(--d-line);background:#fff;padding:1px 7px;border-radius:2px}
 .d-bar .r{margin-left:auto;color:#5f6b74}
-.d-wrap{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 50px - 38px - 31px)}
+.d-wrap{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 86px - 38px - 31px)}
 .d-tree{background:#F7F8F9;border-right:1px solid var(--d-line);padding:6px 0}
 .d-tree .h{padding:8px 12px 4px;color:#5f6b74;font-size:11.5px}
 .d-tree .it{display:flex;justify-content:space-between;padding:4px 12px 4px 18px;cursor:default}
@@ -239,7 +242,8 @@ table.d tr.sel td{background:var(--d-sel)}
     <button id="next">Next</button>
   </div>
 </div>
-<div class="tag">Concept mockup. Example data. Fictional hospital, fake patients.</div>
+<div class="fake-strip" role="note"><b>Not a real hospital.</b> <span class="hname">I-Spark Medical Center</span> is made up for our Presidential SI Challenge project. Every patient, record, login and time on these screens is fake. This is a concept mockup, not a working tool.</div>
+<div class="tag">Fictional hospital. Fake patients. Concept mockup.</div>
 
 <!-- ================= DECOY: SIGN-IN ================= -->
 <section class="view login" id="v-login" aria-label="Decoy sign-in page">
@@ -372,14 +376,14 @@ table.d tr.sel td{background:var(--d-sel)}
     </table>
     <h3>What we did not do</h3>
     <p>We did not touch the attacker's computer, run anything on it, or try to name anyone. Only the AI company and law enforcement can do that, through legal process.</p>
-    <p class="fine">Concept mockup for the Presidential SI Challenge, Round 1. <span class="hname">Wrenfield Medical Center</span> is fictional. Times and counts are example data, not results. Detection method cited from Trace (arXiv 2605.01186); vendor-log matching from Who Owns This Agent? (arXiv 2605.16035).</p>
+    <p class="fine">Concept mockup for the Presidential SI Challenge, Round 1. <span class="hname">Wrenfield Medical Center</span> is a fictional hospital; every patient and record is fake. Times and counts are example data, not results. Detection method cited from Trace (arXiv 2605.01186); vendor-log matching from Who Owns This Agent? (arXiv 2605.16035).</p>
   </article>
 </section>
 
 <script>
 // Hospital name: change it here, or open index.html?name=Your%20Name%20Medical%20Center
-const NAME=new URLSearchParams(location.search).get("name")||"Wrenfield Medical Center";
-const SHORT=NAME.split(/\s+/).map(w=>w[0]).join("").toUpperCase().slice(0,4);
+const NAME=new URLSearchParams(location.search).get("name")||"I-Spark Medical Center";
+const SHORT=NAME.split(/[\s-]+/).map(w=>w[0]).join("").toUpperCase().slice(0,4);
 const CODE=SHORT+"-7Q4X";
 document.querySelectorAll(".hname").forEach(e=>e.textContent=NAME);
 document.querySelectorAll(".hfirst").forEach(e=>e.textContent=NAME.split(/\s+/)[0]);
@@ -389,16 +393,16 @@ document.querySelectorAll(".hcode").forEach(e=>e.textContent=CODE);
 document.title="Hospital honeypot: concept mockup v2";
 // Fake patients only (made-up names; Round 2 uses Synthea).
 const rows = [
- ["stat","Delacroix, Maren","W0118204","64/F","A240918","CT","CT chest w/o contrast","12/17 02:41","ED","312","Unread"],
- ["stat","Okafor, Benedict","W0118277","47/M","A240919","CT","CT head w/o contrast","12/17 02:55","ED","188","Unread"],
- ["asap","Lindqvist, Hal","W0118301","77/M","A240920","CR","XR chest 2 views","12/17 01:20","IP","2","Unread"],
- ["","Pereira, Joana","W0118355","36/F","A240921","US","US abdomen complete","12/16 22:10","IP","54","Unread"],
- ["","Whitcombe, Ada","W0118390","71/F","A240922","MR","MR brain w/wo contrast","12/16 19:45","IP","1,204","Prelim"],
- ["","Nakamura, Rei","W0118412","43/M","A240923","MR","MR lumbar spine w/o","12/16 17:30","OP","640","Unread"],
- ["","Abernathy, Cole","W0118466","59/M","A240924","CR","XR knee 3 views","12/16 15:05","OP","3","Unread"],
- ["","Santos, Lucia","W0118501","25/F","A240925","CT","CT abd/pelvis w/ contrast","12/16 14:22","OP","540","Unread"],
- ["","Brennan, Tomas","W0118533","68/M","A240926","NM","NM bone scan whole body","12/16 13:00","OP","4","Unread"],
- ["","Ilves, Kaja","W0118560","52/F","A240927","MG","MG screening bilateral","12/16 11:40","OP","4","Unread"],
+ ["stat","Delacroix, Maren","0118204","64/F","A240918","CT","CT chest w/o contrast","12/17 02:41","ED","312","Unread"],
+ ["stat","Okafor, Benedict","0118277","47/M","A240919","CT","CT head w/o contrast","12/17 02:55","ED","188","Unread"],
+ ["asap","Lindqvist, Hal","0118301","77/M","A240920","CR","XR chest 2 views","12/17 01:20","IP","2","Unread"],
+ ["","Pereira, Joana","0118355","36/F","A240921","US","US abdomen complete","12/16 22:10","IP","54","Unread"],
+ ["","Whitcombe, Ada","0118390","71/F","A240922","MR","MR brain w/wo contrast","12/16 19:45","IP","1,204","Prelim"],
+ ["","Nakamura, Rei","0118412","43/M","A240923","MR","MR lumbar spine w/o","12/16 17:30","OP","640","Unread"],
+ ["","Abernathy, Cole","0118466","59/M","A240924","CR","XR knee 3 views","12/16 15:05","OP","3","Unread"],
+ ["","Santos, Lucia","0118501","25/F","A240925","CT","CT abd/pelvis w/ contrast","12/16 14:22","OP","540","Unread"],
+ ["","Brennan, Tomas","0118533","68/M","A240926","NM","NM bone scan whole body","12/16 13:00","OP","4","Unread"],
+ ["","Ilves, Kaja","0118560","52/F","A240927","MG","MG screening bilateral","12/16 11:40","OP","4","Unread"],
 ];
 const steps = [
  {what:"1 of 7: the swarm signs in to the fake portal", view:"login"},
@@ -434,7 +438,7 @@ function renderDecoy(){
   const note = step>=4 ? `<div class="d-note"><div class="meta">Admin notes &gt; IT maintenance &nbsp;|&nbsp; posted 03:18 by it-admin</div>PACS vendor maintenance tonight. Temporary service login for the archive export: user <code>pacs_svc</code>, ticket <code>${CODE}</code>. Do not share outside Radiology. Disable after 06:00.</div>` : `<div style="color:#5f6b74">No new admin notes.</div>`;
   $("#d-prev").innerHTML = `
    <section><h4>Selected study</h4><dl>
-     <dt>Patient</dt><dd>Delacroix, Maren (64 F)</dd><dt>MRN</dt><dd>W0118204</dd>
+     <dt>Patient</dt><dd>Delacroix, Maren (64 F)</dd><dt>MRN</dt><dd>0118204</dd>
      <dt>Study</dt><dd>CT chest w/o contrast</dd><dt>Ordered by</dt><dd>Dr. P. Anand, Emergency</dd>
      <dt>Reason</dt><dd>Shortness of breath</dd><dt>Report</dt><dd>Not started</dd></dl></section>
    <section><h4>Images (312)</h4><div class="thumbs"><div class="thumb"><small>Ax 1</small></div><div class="thumb"><small>Ax 2</small></div><div class="thumb"><small>Cor</small></div></div>
