@@ -1,5 +1,6 @@
 import React from 'react';
-import {Still} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {Round1, FPS, totalSeconds} from './video/Round1';
 import {scenes} from './scenes';
 import {scenes2} from './scenes2';
 import {N1a, N1b, N2, N3, N7, N8, N11} from './sketch';
@@ -16,6 +17,7 @@ const sketches = [
 
 export const Root: React.FC = () => (
 	<>
+		<Composition id="Round1" component={Round1} fps={FPS} width={1920} height={1080} durationInFrames={Math.round(totalSeconds * FPS)} />
 		{scenes.map((s) => (
 			<Still key={s.id} id={s.id} component={s.C} width={1920} height={1080} />
 		))}
