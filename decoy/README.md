@@ -9,4 +9,4 @@ Fake "I-Spark Medical Center (fictional; was "Riverside Community Hospital", whi
 - Logs every request; tarpit delays to waste the swarm's time
 - An API the AI defender (`tracer/`) uses to add new lure pages live, only after the lure checker approves them
 
-Never connect this to a real hospital system. Plan: `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
+Never connect this to a real hospital system. Plan: `round-1/plan/round1-plan-hospital-honeypot-2026-12-17.md`.

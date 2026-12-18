@@ -33,7 +33,7 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 | 3 | 0:33–0:58 | The problem, in numbers | On camera + plain number cards |
 | 4 | 0:58–1:10 | The clue: AI attackers leave a trail | Screen |
 | 5 | 1:10–1:25 | Our idea on a whiteboard | Filmed |
-| 6a–e | 1:25–2:40 | Product walkthrough (5 × 14 s + one 5 s beat) | Screen recording of `mockup/index.html` |
+| 6a–e | 1:25–2:40 | Product walkthrough (5 × 14 s + one 5 s beat) | Screen recording of `round-1/mockup/index.html` |
 | 7 | 2:35–2:50 | 7 AM: the IT person gets the report | Filmed + screen |
 | 8 | 2:50–3:03 | How a hospital would use it | Whiteboard or screen |
 | 9 | 3:03–3:18 | Why it's new, where we stop, real result | Screen |
@@ -133,4 +133,4 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 - Mentor or professor agrees to one on-camera line? (scene 10)
 - Find the original Paubox report, or cut that card (scene 3).
 
-**Dec 18 note:** later scenes shift 5 s later. Record scene 6 from the clickable mockup (`mockup/index.html`, Next/Back or `?step=N`).
+**Dec 18 note:** later scenes shift 5 s later. Record scene 6 from the clickable mockup (`round-1/mockup/index.html`, Next/Back or `?step=N`).

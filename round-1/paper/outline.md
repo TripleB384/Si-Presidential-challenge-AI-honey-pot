@@ -2,9 +2,9 @@
 
 **Who writes:** Ethan leads; everyone writes their own Learning Achievements paragraph. This is a map, not the paper: write it in your own words. The rules say content must be created by team members, and every AI tool used must be disclosed.
 
-**Limits:** ≤10 pages + title page, 12-pt font or larger, ≤30 MB, one PDF. Sections must be in this order (Guidebook pp. 19–20). Full rules: `docs/round1-submission-checklist.md`.
+**Limits:** ≤10 pages + title page, 12-pt font or larger, ≤30 MB, one PDF. Sections must be in this order (Guidebook pp. 19–20). Full rules: `round-1/plan/round1-submission-checklist.md`.
 **Sources:** `docs/research/sources-by-section.md` (findings + status), `docs/research/references.md` (citations R1–R44), `docs/research/datasets.md`.
-**Design:** `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`, `docs/plan/ai-swarm-honeypot-review-2026-12-17.md` (legal line, §2), `docs/plan/sector-check-hospitals-vs-grid-2026-12-17.md` (AI-run design, lure checker).
+**Design:** `round-1/plan/round1-plan-hospital-honeypot-2026-12-17.md`, `round-1/plan/ai-swarm-honeypot-review-2026-12-17.md` (legal line, §2), `round-1/plan/sector-check-hospitals-vs-grid-2026-12-17.md` (AI-run design, lure checker).
 
 **Golden rule:** Round 1 is a concept. Never say we built or tested it. Every number is either cited (with page) or clearly labelled as a planned Round 2 target.
 
