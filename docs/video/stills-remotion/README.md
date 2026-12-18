@@ -27,3 +27,8 @@ A 3:26 cut of storyboard v2 with a draft voice, captions and sound effects. Outp
 - New effects: walking camera (1b), fast zoom + glitch into the screen (2), whiteboard written in sync with the narration (5), phone buzz + floating notification (7).
 - Hospital name is **I-Spark Medical Center** with a "fictional hospital" tag.
 - Preview stills: `docs/video/honeypot-video-v2-stills.jpg`. Full video not rendered yet (waiting for Isaac's go).
+
+### Full render v2 (Dec 18)
+- Narrator: Kokoro `af_heart` (Isaac didn't like `am_michael`). Still a timing draft: the team re-records.
+- Effects now follow word times (`wt()` in Round1.tsx), so a new voice re-syncs on its own.
+- Output: `honeypot-round1-final-draft.mp4` in project files (3:44, 1920×1080), and on Isaac's Mac in `~/Claude/video/honeypot-round1/`.
