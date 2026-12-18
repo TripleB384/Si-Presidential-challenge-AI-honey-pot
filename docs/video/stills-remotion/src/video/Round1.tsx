@@ -21,6 +21,15 @@ type Line = {id: string; at: number};
 type Shot = {img?: string; card?: React.FC; view?: React.FC<{t: number; len: number}>; from?: number; to?: number; x?: [number, number]; y?: [number, number]; at?: number; walk?: boolean};
 type Scene = {id: string; lines?: Line[]; dur?: number; shots: Shot[]; fx?: Fx[]; overlay?: React.FC<{t: number}>; corner?: string; drama?: boolean; previs?: boolean; fictional?: boolean};
 const say = (id: string, at = LEAD): Line[] => [{id, at}];
+// start time (s) of a spoken word in a voice clip, so effects follow the narration
+const wt = (id: string, word: string) => {
+	const w = V[id].words.find((x) => x.text.toLowerCase().replace(/[^a-z0-9-]/g, '') === word);
+	if (!w) throw new Error(`word ${word} not in ${id}`);
+	return w.start;
+};
+const S02 = 0.9;
+const DARK = S02 + wt('s02', 'dark') - 0.1;
+const OUT = S02 + wt('s02', 'ambulances') - 0.5;
 
 // ---------- cards ----------
 const NumberCard: React.FC<{big: string; line: string; sub?: string; src: string}> = ({big, line, sub, src}) => (
@@ -65,7 +74,7 @@ const Hallway: React.FC<{t: number}> = ({t}) => (
 	</>
 );
 const Lower: React.FC<{t: number}> = ({t}) => {
-	const o = interpolate(t, [7.6, 8.0, 15, 15.4], [0, 1, 1, 0], clamp);
+	const o = interpolate(t, [OUT + 0.8, OUT + 1.2, OUT + 8, OUT + 8.4], [0, 1, 1, 0], clamp);
 	return (
 		<div style={{position: 'absolute', left: 60, top: 740, opacity: o, background: 'rgba(255,255,255,0.93)', padding: '16px 28px 16px 36px', borderLeft: '10px solid #d70015', fontFamily: FONT, fontSize: 32, fontWeight: 500, color: '#141414'}}>
 			Brockton Hospital, MA, Apr 2026: ambulances diverted, chemo canceled
@@ -103,15 +112,15 @@ const MON: [number, number] = [908, 345];
 const AttackView: React.FC<{t: number; len: number}> = ({t}) => {
 	const f = Math.floor(t * FPS);
 	const zoomIn = ease(t, 0.15, 0.72, 1.0, 2.7, Easing.in(Easing.cubic));
-	const drift = ease(t, 0.72, 6.8, 0, 0.18, Easing.linear);
-	const out = ease(t, 6.8, 7.25, 1, 0, Easing.out(Easing.cubic));
-	const scale = t < 6.8 ? zoomIn + drift : 1.03 + (2.88 - 1.03) * out + ease(t, 7.25, 16, 0, 0.06, Easing.linear);
-	const glitchOn = (t > 0.1 && t < 1.15) || (t > 4.3 && t < 4.95) || (t > 6.75 && t < 7.05);
+	const drift = ease(t, 0.72, OUT, 0, 0.18, Easing.linear);
+	const out = ease(t, OUT, OUT + 0.45, 1, 0, Easing.out(Easing.cubic));
+	const scale = t < OUT ? zoomIn + drift : 1.03 + (2.88 - 1.03) * out + ease(t, OUT + 0.45, OUT + 9, 0, 0.06, Easing.linear);
+	const glitchOn = (t > 0.1 && t < 1.15) || (t > DARK - 0.15 && t < DARK + 0.5) || (t > OUT - 0.05 && t < OUT + 0.25);
 	const amt = glitchOn ? 0.4 + random(`g${f}`) * 0.6 : 0;
 	const shake = t > 0.7 && t < 1.3 ? (1.3 - t) * 18 : 0;
 	const sx = (random(`sx${f}`) - 0.5) * shake, sy = (random(`sy${f}`) - 0.5) * shake;
 	const flash = interpolate(t, [0.7, 0.74, 1.05], [0, 0.85, 0], clamp);
-	const dark = t > 4.45 && t < 6.8 ? (t < 4.95 ? (random(`d${f}`) > 0.5 ? 0.85 : 0.2) : 0.62) : 0;
+	const dark = t > DARK && t < OUT ? (t < DARK + 0.5 ? (random(`d${f}`) > 0.5 ? 0.85 : 0.2) : 0.62) : 0;
 	const src = staticFile('img/b02.png');
 	const layer = (dx: number, tint?: string, op = 1) => (
 		<AbsoluteFill style={{transform: `translate(${dx}px,0)`, opacity: op, mixBlendMode: tint ? 'screen' : undefined}}>
@@ -159,7 +168,8 @@ const boardMatrix = () => {
 	return `matrix3d(${a / BW},${d / BW},0,${g / BW},${b / BH},${e / BH},0,${h / BH},0,0,1,0,${x0},${y0},0,1)`;
 };
 const RED = '#c62828', BLUE = '#1a3fbf', GREEN = '#1d7a33';
-const WB_TIMES = {title: 0.2, hospital: 1.75, defender: 4.9, arrowHD: 5.6, swarm: 6.0, arrowSH: 6.7, checker: 10.7, rule: 11.1, arrowDC: 11.7, report: 12.8, arrowCR: 13.4, notes: 14.0};
+const wb = (w: string) => LEAD + wt('s05', w);
+const WB_TIMES = {title: 0.2, hospital: wb('hospital') - 0.3, defender: wb('defender') - 0.3, arrowHD: wb('defender') + 0.4, swarm: wb('attacker') - 0.2, arrowSH: wb('attacker') + 0.5, checker: wb('checker') - 0.3, arrowDC: wb('checker') + 0.4, rule: wb('approves') + 0.3, report: wb('then'), arrowCR: wb('then') + 0.6, notes: wb('then') + 1.2};
 const Reveal: React.FC<{t: number; at: number; dur?: number; children: React.ReactNode; x: number; w: number; id: string}> = ({t, at, dur = 0.6, children, x, w, id}) => {
 	const p = ease(t, at, at + dur, 0, 1, Easing.linear);
 	return (
@@ -307,7 +317,7 @@ export const SCENES: Scene[] = [
 		fx: [{src: 'hum', at: 0, vol: 0.5}, {src: 'drone', at: 2, vol: 0.5}, ...steps.map((a) => ({src: 'step', at: a, vol: 0.6})),
 			{src: 'blip', at: 3.0}, {src: 'blip', at: 6.0}, {src: 'blip', at: 9.0}, {src: 'alert', at: 11.0, vol: 0.7}]},
 	{id: 's02', lines: say('s02', 0.9), dur: 0.9 + V.s02.duration + 6.5, drama: true, previs: true, shots: [{view: AttackView}], overlay: Lower,
-		fx: [{src: 'glitch', at: 0.1, vol: 0.9}, {src: 'whoosh', at: 0.2, vol: 0.8}, {src: 'impact', at: 0.7}, {src: 'alert', at: 1.2, vol: 0.7}, {src: 'glitch', at: 4.3, vol: 0.7}, {src: 'whoosh', at: 6.7, vol: 0.7}, {src: 'ring', at: 7.4, vol: 0.6}, {src: 'drone', at: 0, vol: 0.35}]},
+		fx: [{src: 'glitch', at: 0.1, vol: 0.9}, {src: 'whoosh', at: 0.2, vol: 0.8}, {src: 'impact', at: 0.7}, {src: 'alert', at: 1.2, vol: 0.7}, {src: 'glitch', at: DARK - 0.15, vol: 0.7}, {src: 'whoosh', at: OUT - 0.1, vol: 0.7}, {src: 'ring', at: OUT + 0.6, vol: 0.6}, {src: 'drone', at: 0, vol: 0.35}]},
 	{id: 's03a', lines: say('s03a'), shots: [{card: C3a, from: 1, to: 1.04}], fx: [{src: 'whoosh', at: 0}]},
 	{id: 's03b', lines: say('s03b'), shots: [{card: C3b, from: 1, to: 1.04}], fx: [{src: 'whoosh', at: 0}]},
 	{id: 's03c', lines: say('s03c'), shots: [{card: C3c, from: 1, to: 1.04}], fx: [{src: 'whoosh', at: 0}]},
@@ -316,7 +326,7 @@ export const SCENES: Scene[] = [
 	{id: 's05', lines: say('s05'), dur: LEAD + V.s05.duration + 2.4, previs: true, shots: [{view: WhiteboardView}],
 		fx: [{src: 'whoosh', at: 0}, ...Object.values(WB_TIMES).filter((a, i, all) => all.indexOf(a) === i).map((a) => ({src: 'marker', at: a, vol: 0.7}))]},
 	{id: 's06', dur: 75, lines: [{id: 'w1', at: 0.5}, {id: 'w2', at: 14}, {id: 'w3', at: 28}, {id: 'w4', at: 42}, {id: 'w5', at: 49.5}, {id: 'w6', at: 56}, {id: 'w7', at: 61}], shots: [{card: Walkthrough}],
-		fx: [{src: 'whoosh', at: 0}, {src: 'typing', at: 3.0, vol: 0.35}, {src: 'drone', at: 0, vol: 0.25}, {src: 'alert', at: 15.0, vol: 0.5}, {src: 'typing', at: 29.5, vol: 0.35}, {src: 'buzz', at: 51.0, vol: 0.8}, {src: 'ding', at: 52.3, vol: 0.8}, {src: 'buzz', at: 59.0, vol: 0.6}, {src: 'pickup', at: 62.4, vol: 0.9}, {src: 'drone', at: 55, vol: 0.2}]},
+		fx: [{src: 'whoosh', at: 0}, {src: 'typing', at: 3.0, vol: 0.35}, {src: 'drone', at: 0, vol: 0.25}, {src: 'alert', at: 15.0, vol: 0.5}, {src: 'typing', at: 29.5, vol: 0.35}, {src: 'buzz', at: 49.5 + wt('w5', 'blocked'), vol: 0.8}, {src: 'ding', at: 49.5 + wt('w5', 'approved'), vol: 0.8}, {src: 'buzz', at: 59.0, vol: 0.6}, {src: 'pickup', at: 61 + wt('w7', 'code'), vol: 0.9}, {src: 'drone', at: 55, vol: 0.2}]},
 	{id: 's07a', dur: 0.4 + V.w8.duration + 0.4, corner: '7:02 AM', previs: true, lines: say('w8', 0.4), shots: [{view: PhoneView}],
 		fx: [{src: 'birds', at: 0, vol: 0.45}, {src: 'vibrate', at: 0.6, vol: 0.9}, {src: 'vibrate', at: 1.5, vol: 0.9}, {src: 'ping', at: 1.05}, {src: 'whoosh', at: 1.0, vol: 0.5}]},
 	{id: 's07b', dur: 0.3 + V.w9.duration + 0.9, lines: say('w9', 0.3), shots: [{card: ReportClip}], fx: [{src: 'whoosh', at: 0, vol: 0.6}]},
