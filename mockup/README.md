@@ -21,3 +21,8 @@ Fonts: Public Sans (used by the U.S. Web Design System) and IBM Plex Mono for lo
 - Sign-in banner wording: [Alberta Health Services Citrix gateway](https://aaa.albertahealthservices.ca/vpn/index-aaa.html)
 
 We copied layout patterns only, never a vendor's logo, name or colors.
+
+## Controls on the defender screen (Isaac picked "full controls", Dec 18)
+- **Send report now**, **Pause the defender**, **Block this visitor** (asks first, and explains that blocking stops wasting the attacker's time).
+- **Edit bait** and **Take it down** on each bait card. Edited bait goes back through the same 4 checker rules, so a person can't skip the checker either.
+- The checker here is a few lines of JavaScript (regex rules) so the mockup reacts to edits. It is **not** the real lure checker and has not been tested; don't quote results from it.
