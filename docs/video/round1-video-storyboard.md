@@ -4,7 +4,7 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 
 **Story:** night at a hospital → an AI slips through its systems → the attack hits (screens down, paper charts, ambulances turned away) → *what the problem is* → *our product, step by step* → *how a hospital would use it* → morning, the hospital is fine.
 
-**Runtime: 3:48**, 12-second buffer. About 370 spoken words (scene 1 has none). **Look:** follow `video-look-notes.md` (real footage, plain software, one red accent, no neon). **Stills:** `honeypot-storyboard-stills-v3.jpg`.
+**Runtime: 3:48**, 12-second buffer. About 370 spoken words (scene 1 has none). **Look:** follow `video-look-notes.md` (real footage, plain software, one red accent, no neon). **Stills:** `honeypot-storyboard-stills-v4.jpg` (filmed scenes previewed as Blender renders; see `previs-blender/`).
 
 ## What v1 was missing (reviewed against the rubric)
 | Gap in v1 | Rubric line it costs | Fix in v2 |
