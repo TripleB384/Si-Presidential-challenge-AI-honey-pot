@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/voice/*.wav
+public/sfx/
+public/img/
+video/out/

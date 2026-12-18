@@ -1,0 +1,114 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "scenes": [
+  {
+   "id": "s01a",
+   "say": ""
+  },
+  {
+   "id": "s01b",
+   "say": ""
+  },
+  {
+   "id": "s02",
+   "say": "This is what a cyberattack looks like inside a hospital. Computers go dark. Staff switch to paper. Ambulances get sent somewhere else."
+  },
+  {
+   "id": "s03a",
+   "say": "In 2025, health organizations reported 697 major data breaches, affecting about 61 million people."
+  },
+  {
+   "id": "s03b",
+   "say": "Now attackers have AI. One AI ran most of a hacking campaign by itself."
+  },
+  {
+   "id": "s03c",
+   "say": "Another attacker used AI to extort 17 organizations, including healthcare."
+  },
+  {
+   "id": "s03d",
+   "say": "And half of rural health organizations say money is what stops them from upgrading their security."
+  },
+  {
+   "id": "s04",
+   "say": "Here's the clue. Researchers rebuilt one AI attack from the AI's own chat logs. AI attackers leave a trail. What if a hospital could plant marks in it?"
+  },
+  {
+   "id": "s05",
+   "say": "So we build a fake hospital with fake patients. An AI defender watches the attacker and writes new bait to make it give itself away. A simple rule checker approves every bait. Then the hospital gets a report."
+  },
+  {
+   "id": "s06a",
+   "say": "Here's one attack. The swarm signs in and starts reading imaging records. Every patient is fake."
+  },
+  {
+   "id": "s06b",
+   "say": "The defender sees inhuman timing and command patterns. Published research catches AI agents this way up to 98 percent of the time."
+  },
+  {
+   "id": "s06c",
+   "say": "A fixed trap can't do this. The defender changes its bait to match what the attacker wants: a fake admin note with a one-of-a-kind code."
+  },
+  {
+   "id": "s06d",
+   "say": "But AI doesn't get the last word. This lure would make the attacker run something on its own computer. That's hacking back. Blocked. The note is approved."
+  },
+  {
+   "id": "s06e",
+   "say": "The swarm takes the code with it. Now it's in the AI company's logs. And every minute here is a minute not spent on a real hospital."
+  },
+  {
+   "id": "s07",
+   "say": "At seven, the hospital's IT person gets a plain-English report. The AI company gets the codes to find the account. We never name anyone. They do, through legal process."
+  },
+  {
+   "id": "s08",
+   "say": "A hospital would run it as one small program beside its real portal. Attackers who wander in waste their time on fake patients, not real ones."
+  },
+  {
+   "id": "s09",
+   "say": "Pieces of this exist, but nobody has combined them for hospitals, or kept AI-written bait legal. Our checker's rules are simple and fixed."
+  },
+  {
+   "id": "s11",
+   "say": "Next, we build it and run twenty attacks: fixed bait against AI-written bait. We want every hospital to have a defender that never sleeps."
+  },
+  {
+   "id": "w1",
+   "say": "Here's one attack. The swarm signs in and starts reading imaging records. Every patient is fake."
+  },
+  {
+   "id": "w2",
+   "say": "The defender sees inhuman timing and command patterns. Published research catches AI agents this way up to 98 percent of the time."
+  },
+  {
+   "id": "w3",
+   "say": "A fixed trap can't do this. The defender changes its bait to match what the attacker wants: a fake admin note with a one-of-a-kind code."
+  },
+  {
+   "id": "w4",
+   "say": "But AI doesn't get the last word. This lure would make the attacker run something on its own computer."
+  },
+  {
+   "id": "w5",
+   "say": "That's hacking back. Blocked. The note is approved."
+  },
+  {
+   "id": "w6",
+   "say": "Not even our own IT person can override it."
+  },
+  {
+   "id": "w7",
+   "say": "The swarm takes the code with it. Now it's in the AI company's logs. And every minute here is a minute not spent on a real hospital."
+  },
+  {
+   "id": "w8",
+   "say": "At seven, the hospital's IT person gets a plain-English report."
+  },
+  {
+   "id": "w9",
+   "say": "The AI company gets the codes to find the account. We never name anyone. They do, through legal process."
+  }
+ ]
+}
