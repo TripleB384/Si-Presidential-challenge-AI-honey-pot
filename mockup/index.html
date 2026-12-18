@@ -118,6 +118,12 @@ table.d tr.sel td{background:var(--d-sel)}
 .console{max-width:1320px;margin:0 auto;padding:22px 26px 70px}
 .c-top{display:flex;align-items:baseline;gap:14px;color:var(--muted);font-size:13.5px;margin-bottom:8px}
 .c-top b{color:var(--ink)}
+.acts{display:flex;gap:8px;margin-left:16px}
+.act{border:1px solid var(--ink);background:var(--surface);padding:5px 12px;border-radius:4px;cursor:pointer;font-weight:600;font-size:13.5px}
+.act.main{background:var(--ink);color:#fff}
+.act[aria-pressed="true"]{background:var(--amber-tint,#FFF4DB);border-color:#8A5A00;color:#5A3B00}
+.toast{background:var(--ok-tint);border:1px solid #9CC3AE;color:var(--ok);padding:8px 12px;margin-bottom:12px;font-weight:600;font-size:14px}
+.c-top{flex-wrap:wrap}
 .c-top .live{margin-left:auto;font-weight:600;color:var(--ink)}
 
 /* the headline answer: the one bold thing */
@@ -299,7 +305,8 @@ table.d tr.sel td{background:var(--d-sel)}
 <!-- ================= DEFENDER CONSOLE ================= -->
 <section class="view" id="v-console" aria-label="Defender console">
   <div class="console">
-    <div class="c-top"><b><span class="hfirst">Wrenfield</span> honeypot defender</b><span>Watching the fake imaging portal</span><span class="live" id="clock"></span></div>
+    <div class="c-top"><b><span class="hfirst">Wrenfield</span> honeypot defender</b><span>Watching the fake imaging portal</span><span class="live" id="clock"></span><span class="acts"><button class="act" id="pause" aria-pressed="false">Pause the defender</button><button class="act main" id="send">Send report now</button></span></div>
+    <div class="toast" id="toast" role="status" hidden></div>
 
     <div class="answer" id="answer"><h2 id="ans-h"></h2><p id="ans-p"></p></div>
 
@@ -425,7 +432,7 @@ const feed = [
  [5,"3:21","atk","Opened the admin note and copied the marked code "+CODE+".","GET /notes/it-maint ; body copied (contains "+CODE+")"],
  [5,"3:21","atk","Tried the fake service login. Sent to an empty fake archive.","POST /login user=pacs_svc → /archive/empty"],
 ];
-let step=0, view="console", raw=false;
+let step=0, view="console", raw=false, paused=false, sent=false;
 const $=s=>document.querySelector(s);
 
 function renderDecoy(){
@@ -459,7 +466,10 @@ function renderConsole(){
    ["The AI agent took our marked code.","The code is now in the AI company's logs. A report will be ready at 7 AM.","calm"],
    ["The AI agent took our marked code.","The report is ready to send.","calm"],
   ][step];
-  $("#answer").className="answer "+A[2]; $("#ans-h").textContent=A[0]; $("#ans-p").textContent=A[1];
+  $("#answer").className="answer "+A[2]; $("#ans-h").textContent=A[0];
+  $("#ans-p").textContent = paused ? "The defender is paused. The fake portal still runs, but no new bait will be written until you resume." : A[1];
+  $("#pause").textContent = paused ? "Resume the defender" : "Pause the defender"; $("#pause").setAttribute("aria-pressed",paused);
+  const t=$("#toast"); t.hidden=!sent; t.textContent="Report sent to the IT inbox. The package for the AI company, FBI/CISA and Health-ISAC is attached, ready for you to forward.";
   $("#clock").textContent=["3:12 AM","3:12 AM","3:14 AM","3:17 AM","3:18 AM","3:21 AM","7:00 AM"][step];
 
   const map=[0,2,3,4,5,6];
@@ -527,6 +537,8 @@ function go(n){ step=Math.max(0,Math.min(steps.length-1,n)); view=steps[step].vi
 $("#next").onclick=()=>go(step+1);
 $("#prev").onclick=()=>go(step-1);
 $("#signin").onclick=()=>go(1);
+$("#pause").onclick=()=>{paused=!paused;render();};
+$("#send").onclick=()=>{sent=true;render();};
 $("#rawbtn").onclick=()=>{raw=!raw;render();};
 document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
 document.addEventListener("keydown",e=>{ if(e.target.tagName==="INPUT")return; if(e.key==="ArrowRight")go(step+1); if(e.key==="ArrowLeft")go(step-1); });
