@@ -11,7 +11,7 @@
 ---
 
 ## Title page (doesn't count toward 10)
-- Project title [TBD: team picks]
+- Project title: **TRIAGE: [subtitle TBD, e.g. "An AI-run honeypot that traps and traces AI attack swarms targeting U.S. hospitals"]**. TRIAGE = Trap, Reveal, Identify, Attribute, Guard, Escalate
 - Each student: name, school or homeschool, grade. Team Leader: school or community group.
 - Video link that opens **without a password** (test it logged out).
 
@@ -37,7 +37,7 @@ Asks: why it's the best solution; what's been tried and why it fell short; why i
 
 ## 4. Safety — ~1 page
 Asks: users' physical/emotional safety and data security.
-- Legal line table (review doc §2): passive only, own sandbox; no beacons on attacker machines, no injections that act on their host, no scanning back, no pulling attacker keys (contrast R16 Mantis, R19 AgentTrap). Sources R39–R42
+- Legal line table (review doc §2): passive only, own sandbox; no beacons on attacker machines, no injections that act on their host, no scanning back, no pulling attacker keys (contrast R16 Mantis, R19 AgentTrap, R45 ArtexPot). Sources R39–R42
 - Lure checker rules (what it blocks)
 - Synthetic patients only (R43, R44); never connected to a real hospital
 - False positives: allow-list the hospital's own AI tools (gap 6)
@@ -45,7 +45,7 @@ Asks: users' physical/emotional safety and data security.
 
 ## 5. Research Supporting the Novel Approach — ~1.5 pages
 Asks: existing tools for similar problems; evidence our method is original.
-- Table of closest work: R15 CHeaT, R16 Mantis, R17 patent, R18, R19, R20–R26
+- Table of closest work: R15 CHeaT, R16 Mantis, R17 patent, R18, R19, R20–R26, R45 ArtexPot, R46 DECEIVE
 - Columns: what it does / what it doesn't do vs ours
 - End with the combination claim (sources-by-section §2, top)
 - Be honest: "every piece exists; the combination for hospitals does not"

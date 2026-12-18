@@ -1,6 +1,6 @@
-# Round 1 plan: AI-run honeypot for hospitals (concept only, updated Dec 17, 2026)
+# Round 1 plan: TRIAGE, an AI-run honeypot for hospitals (concept only, updated Dec 17, 2026)
 
-**Project.** An AI defender runs a fake hospital system. It watches AI attack swarms live, writes new lures to make them give themselves away, and hands a small hospital a report that the FBI, CISA, Health-ISAC and the AI company can act on. Everything is passive and stays inside our decoy.
+**Project.** TRIAGE (Trap, Reveal, Identify, Attribute, Guard, Escalate). An AI defender runs a fake hospital system. It watches AI attack swarms live, writes new lures to make them give themselves away, and hands a small hospital a report that the FBI, CISA, Health-ISAC and the AI company can act on. Everything is passive and stays inside our decoy.
 
 **Round 1 scope (Isaac, Dec 17): proof of concept only. No prototype.** The PDF and video *explain and show* how it works. The rules allow this: Round 1 is a proposal + a video showing "feasibility and potential" (Guidebook p.7, p.16); "fully developed and tested" is only required at Nationals (p.16). Building starts after Dec 23 and must show progress at Regionals (Mar 4 – Apr 8, 2027).
 
