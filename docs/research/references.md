@@ -48,6 +48,8 @@ Numbered to match `sources-by-section.md`. Format these in one citation style (e
 | R42 | The Register (2003). DOJ's Salgado on honeypots | https://www.theregister.com/2003/04/17/use_a_honeypot_go/ | ❓ |
 | R43 | HHS OCR. De-identification guidance | https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification | ❓ |
 | R44 | Synthea DPG wiki | https://github.com/synthetichealth/synthea/wiki/DPG | ❓ |
+| R45 | Dark Reading (Dec 1, 2026). ArtexPot turns the tables on AI pen-testing tool (NebuSec) | https://www.darkreading.com/cybersecurity-operations/artexpot-turns-tables-ai-pen-testing-tool | 🔎 |
+| R46 | Splunk SURGe (Feb 2025). Introducing DECEIVE | https://www.splunk.com/en_us/blog/security/deceive-ai-honeypot-concept.html | 🔎 |
 
 ## AI tools to disclose (required: leaving one out can disqualify us)
 | Tool | What we used it for | How we checked its output |

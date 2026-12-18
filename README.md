@@ -1,4 +1,6 @@
-# AI-run honeypot for hospitals (working title)
+# TRIAGE: an AI-run honeypot for hospitals
+
+**TRIAGE = Trap, Reveal, Identify, Attribute, Guard, Escalate.** Trap AI attack swarms in a fake hospital, Reveal what they want with lures, Identify that it's an AI and which model family, Attribute it with canaries the AI company can match to an account, Guard with a plain-code lure checker (no hack-back), Escalate a report to the FBI, CISA, Health-ISAC and the AI company.
 
 Our team's entry for the **Presidential SI Challenge 2026–27** (High School, Trailblazer track).
 

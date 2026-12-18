@@ -3,7 +3,7 @@
 Official pages: [Rules](https://orise.orau.gov/si-challenge/complete-the-challenge/rules.html) · [Guidebook](https://orise.orau.gov/si-challenge/documents/guidebook.pdf) · [Scoring guides](https://orise.orau.gov/si-challenge/resources/scoring-guides.html) · [FAQ](https://orise.orau.gov/si-challenge/resources/faq.html)
 Full rules summary with quotes (compiled Dec 4, 2026): old repo `TripleB384/Si-Presidential-challenge-`, `archive/early-ideas/problem-scrape/00_rules/rules_summary.md`.
 
-**Project:** AI-run honeypot for hospitals (picked Dec 17, 2026; replaces Neighborhood Energy Agent). Plan: `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
+**Project:** TRIAGE (Trap, Reveal, Identify, Attribute, Guard, Escalate), an AI-run honeypot for hospitals (picked Dec 17, 2026; replaces Neighborhood Energy Agent). Plan: `docs/plan/round1-plan-hospital-honeypot-2026-12-17.md`.
 
 **Status (Dec 17, 2026):** Registered ✅ (check whether the project title must be updated [TBD]). Forms done ✅. Round 1 = concept only (no prototype); build starts after Dec 23.
 
@@ -13,7 +13,7 @@ Full rules summary with quotes (compiled Dec 4, 2026): old repo `TripleB384/Si-P
 |---|---|---|---|
 | Registration | Dec 18, 2026, 5:00 PM ET | Team Leader registers the team | [x] |
 | Consent and media forms | With registration | One per student, plus the Team Leader's adult form | [x] |
-| Pick the project | Dec 17 | AI-run honeypot for hospitals | [x] |
+| Pick the project | Dec 17 | TRIAGE: AI-run honeypot for hospitals | [x] |
 | Concept evidence + mockup (no prototype in Round 1) | Dec 20 (our deadline) | Numbers for "Use and Validation" (see rubric) | [ ] |
 | Written PDF | **Dec 23, 2026, 5:00 PM ET** | One PDF, ≤30 MB, ≤10 pages + title page, 12-pt font or larger. Sections: Title, Summary (≤1 page), Objective, Solution, Safety, **Research Supporting the Novel Approach**, Learning Achievements, Next Steps, References & Acknowledgements. Cite every tool and source. Include a no-password link to the video. | [ ] |
 | Video | **Dec 23, 2026, 5:00 PM ET** | One video, ≤4 min (judges stop at 4:00), ≤300 MB. A demo of the tool, made by team members. | [ ] |

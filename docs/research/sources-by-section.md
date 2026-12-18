@@ -52,6 +52,8 @@ Everything we found so far: Claude Science's search (Dec 17), plus Claude Code's
 | R27 | VelLMes (2510.06975), HoneyGPT (2406.01882), shelLM (2309.00155) | 2024–25 | LLM-generated honeypot services | Fool humans/bots; no AI-agent attribution | ❓ |
 | R28 | SoK: Honeypots & LLMs, arXiv 2510.25939 | 2025 | Survey of LLM honeypots | Background citation | ❓ |
 | R29 | LLMPot, arXiv 2405.05999 | 2024 | LLM fakes industrial protocols | ICS, not healthcare; no AI-agent detection | 🔎 |
+| R45 | ArtexPot, NebuSec (open source; Dark Reading, Dec 1 2026) | 2026 | Seven chained honeypots aimed at the Artex AI pentest tool; ends with honeypot code running in the attacker agent's own container; compromised the attacker in 33 of 36 runs | **Hack-back by design**, which TRIAGE forbids. No fingerprint, attribution or healthcare. Second contrast case next to Mantis | 🔎 (article; repo not opened) |
+| R46 | DECEIVE, SURGe by Splunk (github.com/splunk/DECEIVE) | Feb 2025 | LLM (GPT-4o default) simulates a Linux SSH server; AI summarizes each session and labels it benign/suspicious/malicious | Not aimed at AI agents; no attribution; not healthcare | 🔎 |
 
 ## 3. Solution + Use & Validation (proof each piece is feasible)
 
