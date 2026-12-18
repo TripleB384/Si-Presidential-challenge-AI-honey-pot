@@ -1,5 +1,7 @@
 # Paper and video
 
+**Start here:** [`outline.md`](outline.md) maps every PDF section to its sources in `docs/research/`.
+
 | File | What |
 |---|---|
 | `draft.md` (or a shared Google Doc link here) | The written report while we write it |
