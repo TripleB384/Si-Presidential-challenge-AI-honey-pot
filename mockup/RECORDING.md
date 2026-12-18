@@ -1,13 +1,13 @@
 # How to screen-record the mockup (storyboard scene 6)
 
-**Who:** a team member (guidebook p.23: video content must be made by team members).
+**Who:** Isaac (decided Dec 18). Guidebook p.23: video content must be made by team members.
 **When:** Mon Dec 21, before voices are recorded.
 
 ## Setup (5 minutes)
 1. Open `mockup/index.html` in Chrome or Safari, with internet on (so the fonts load).
 2. Make the window 1920×1080 (or full screen on a 1080p display). Zoom the browser to 100%.
 3. Keep the address bar visible. The look notes say a real browser makes it feel real.
-4. Use any screen recorder: QuickTime (Mac: File > New Screen Recording), OBS (free), or Xbox Game Bar (Windows: Win+Alt+R).
+4. On your Mac: press Cmd+Shift+5, pick "Record Selected Portion", and drag it over the browser window (or use QuickTime: File > New Screen Recording).
 5. Turn off notifications.
 
 ## Shot list (matches the storyboard)
