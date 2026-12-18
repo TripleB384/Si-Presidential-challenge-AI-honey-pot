@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIAGE: The SI Honeypot</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.65in 0.6in 0.65in; @bottom-center { content: counter(page); } }
+html { font-size: 12pt; }
+body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 12pt; line-height: 1.16; color: #111; margin: 0; }
+h1 { font-family: "Liberation Sans", Arial, sans-serif; font-size: 16pt; margin: 10pt 0 5pt; color: #0d3b4f; border-bottom: 2px solid #0d3b4f; padding-bottom: 3pt; }
+h2 { font-family: "Liberation Sans", Arial, sans-serif; font-size: 13pt; margin: 7pt 0 2pt; color: #0d3b4f; }
+p { margin: 0 0 6pt; text-align: left; }
+ul, ol { margin: 0 0 6pt; padding-left: 20pt; }
+li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 12pt; line-height: 1.18; }
+th, td { border: 1px solid #9aa7ae; padding: 1.5pt 3.5pt; vertical-align: top; text-align: left; }
+th { background: #e3edf1; font-family: "Liberation Sans", Arial, sans-serif; }
+.sec { break-before: auto; } .pb { break-before: page; }
+.tbd { background: #fff2a8; }
+.small-caps { font-variant: small-caps; }
+.box { border: 1.5px solid #0d3b4f; background: #f2f7f9; padding: 5pt 8pt; margin: 4pt 0 8pt; }
+.cap { font-size: 12pt; font-style: italic; margin: 2pt 0 8pt; }
+.title { text-align: center; padding-top: 1.3in; }
+.title .big { font-family: "Liberation Sans", Arial, sans-serif; font-size: 34pt; font-weight: bold; color: #0d3b4f; letter-spacing: 2pt; }
+.title .sub { font-size: 17pt; margin: 8pt 0 4pt; }
+.title .acr { font-size: 13pt; color: #333; margin-bottom: 40pt; }
+.title table { width: 80%; margin: 0 auto 22pt; }
+.title td, .title th { text-align: left; }
+.refs p { margin: 0 0 1pt; padding-left: 22pt; text-indent: -22pt; line-height: 1.1; }
+svg text { font-family: "Liberation Sans", Arial, sans-serif; }
+.keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ TITLE PAGE ============ -->
+<div class="title">
+  <div class="big">TRIAGE</div>
+  <div class="sub">The SI Honeypot: a super-intelligent decoy that traps, identifies, and helps trace AI attack swarms targeting U.S. hospitals</div>
+  <div class="acr">Trap · Reveal · Identify · Attribute · Guard · Escalate</div>
+  <p style="text-align:center;margin-bottom:6pt"><b>Presidential SI Challenge 2026–27 · High School Division · Trailblazer Track</b></p>
+  <table>
+    <tr><th>Student</th><th>Grade</th><th>School</th></tr>
+    <tr><td>Marvens Longchamp</td><td>12</td><td>Nova High School</td></tr>
+    <tr><td>Ethan-James Stidhum</td><td>12</td><td>Nova High School</td></tr>
+    <tr><td>Isaac Santiago</td><td>11</td><td>Nova High School</td></tr>
+    <tr><td>Amadeus Campbell</td><td>12</td><td>Nova High School</td></tr>
+  </table>
+  <p style="text-align:center">Team Leader: Hermes Abrantes, Nova High School</p>
+  <p style="text-align:center;margin-top:18pt"><b>Video (no password):</b> <span class="tbd">[TBD: paste the video link and test it while logged out]</span></p>
+</div>
+
+<!-- ============ 1. SUMMARY ============ -->
+<div class="sec pb">
+<h1>1. Summary</h1>
+<p><b>Goal and why it matters.</b> Attackers no longer need a human typing commands. They can launch AI agent “swarms” that scan, guess passwords, and break in around the clock at machine speed. A real criminal already used an AI coding agent to extort at least 17 organizations, including healthcare providers [1]. Hospitals are the most-attacked U.S. critical infrastructure sector [2], and when ransomware hits, deaths among patients already admitted rise 34–38% [3]. Yet 59% of small and rural hospitals have no 24/7 security monitoring [4].</p>
+<p><b>Who is affected.</b> Patients and staff at the nation’s 6,100 hospitals, especially the 1,797 rural community hospitals [5] whose IT teams are often one to three people. Those who could act on evidence also benefit: the FBI, CISA, Health-ISAC, and the AI companies whose tools are misused.</p>
+<p><b>Our solution.</b> TRIAGE is a decoy hospital system run by an SI “defender.” It looks like a real imaging portal full of fake (synthetic) patients. When an AI agent breaks in, the defender (1) <b>reveals</b> that the visitor is an AI and not a human, (2) <b>identifies</b> the likely model family from how it types, (3) writes <b>new lures live</b> (fake passwords, fake records, marked “canary” codes) chosen to make that specific agent reveal more, (4) <b>wastes its time and tokens</b> in dead ends, and (5) turns the night’s logs into a <b>one-page plain-English report</b> for the hospital, plus evidence packets the FBI and the AI company can use. Canary codes end up in the AI company’s own logs simply by being read, so the company can find the account that ran the agent [6]. TRIAGE never names a person by itself; legal process does.</p>
+<p><b>SI methods and tools.</b> A behavior classifier (AI vs. human vs. script) [7]; passive model fingerprinting from commands [8], [9]; a large language model (LLM) that writes lures and reports, run locally with open-weight models; canary tokens matched by vendors [6]; synthetic patients from Synthea [10]; everything in isolated Docker containers.</p>
+<p><b>Why it is novel.</b> Every piece exists somewhere, but our search of more than 40 papers, products, patents, and open-source projects found nothing that combines them: a <b>hospital</b> decoy, an SI defender that <b>adapts lures in real time</b>, model fingerprinting, <b>vendor-matchable canaries</b>, and a <b>fixed, plain-code “lure checker”</b> that stops the SI from ever hacking back (Section 5).</p>
+<p><b>How it would be used.</b> A small hospital runs TRIAGE next to its real systems. Staff never touch the decoy; they read the morning report and forward the attached packets with one click.</p>
+<p><b>What we learned about responsible SI.</b> An SI that writes its own traps could drift into illegal “hack-back.” So the SI only suggests; plain code with four fixed rules has the final say, and no person or AI can override it. We also learned to check SI output: our research tools gave us a conflicting FBI statistic and a fake hospital name that turned out to be a real hospital. We caught both (Section 6).</p>
+</div>
+
+<!-- ============ 2. OBJECTIVE ============ -->
+<div class="sec pb">
+<h1>2. The Objective</h1>
+<p>In June 2023, the hospital in Spring Valley, Illinois, closed its doors. Two years earlier, ransomware had hit St. Margaret’s Health. For at least 14 weeks the hospital could not send bills to insurers, Medicare, or Medicaid. “We were down a minimum of 14 weeks,” a hospital leader told NBC News [11]. Already strained by COVID-19 and staff shortages, St. Margaret’s never recovered. The town’s mayor said some residents would now travel about half an hour to reach an emergency room [11].</p>
+<p>Spring Valley lost its hospital, but other communities have lost lives. A peer-reviewed study that linked hospital ransomware attacks to Medicare claims found that in the week of an attack, hospital volume falls 17–24%, and in-hospital deaths among patients already admitted rise 34–38% [3].</p>
+<h2>2.1 The need is national and growing</h2>
+<table>
+<tr><th style="width:38%">Evidence</th><th>What it shows</th></tr>
+<tr><td>FBI Internet Crime Report 2025 [2]</td><td>Healthcare and public health was the #1 most-hit of 16 critical-infrastructure sectors: 460 ransomware complaints and 182 data breaches in 2025.</td></tr>
+<tr><td>HHS breach reports, 2025 [12]</td><td>697 large healthcare data breaches affected about 61 million people.</td></tr>
+<tr><td>Anthropic threat report, Aug 2025 [1]</td><td>One criminal used an AI coding agent to automate scouting, credential theft, and break-ins against at least 17 organizations, including healthcare and emergency services.</td></tr>
+<tr><td>Anthropic, Nov 2025 [13]</td><td>In a state-sponsored spying campaign, AI did 80–90% of the hacking work across about 30 targets.</td></tr>
+<tr><td>Bellekens, 2026 [14]</td><td>The gap between an AI attack framework appearing and showing up in government alerts shrank from about a year to about 5 weeks.</td></tr>
+<tr><td>Black Book survey of 187 small/rural hospital leaders, 2025 [4]</td><td>73% call their defenses inadequate (up from 61% in 2023); 59% have no 24/7 monitoring or security operations center. (Industry survey.)</td></tr>
+</table>
+<h2>2.2 Who is impacted and who benefits</h2>
+<ul>
+<li><b>Patients</b>, who face delayed care and higher death rates during attacks [3], and nearby hospitals that absorb diverted patients [15].</li>
+<li><b>Small and rural hospitals</b> (1,797 rural community hospitals [5]). They cannot hire a security team, and AI swarms attack at night when nobody is watching.</li>
+<li><b>Investigators and AI companies.</b> Clean evidence lets the FBI and CISA warn others and lets AI companies ban the accounts behind attacks, as Anthropic did in both cases above [1], [13].</li>
+</ul>
+<h2>2.3 The gap we target</h2>
+<p>Firewalls block known threats but cannot say <i>who</i> is attacking or <i>whether it is an AI</i>. Healthcare deception products [16] and research traps for AI agents (Section 5) are not built to both recognize AI agents in hospitals and produce evidence an AI company can match to an account. <b>Our objective:</b> give any small U.S. hospital a self-running SI decoy that detects AI attackers, wastes their resources, and produces evidence that leads to accounts being shut down, without ever touching real patient data or the attacker’s computer.</p>
+</div>
+
+<!-- ============ 3. SOLUTION ============ -->
+<div class="sec">
+<h1>3. The Solution</h1>
+<p>A <b>honeypot</b> is a fake system that no legitimate user should ever touch, so anyone inside is suspicious by definition. TRIAGE turns a honeypot into an active SI defender for hospitals. It runs in isolated Docker containers, completely separated from real hospital equipment and networks.</p>
+<div class="keep">
+<svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TRIAGE system diagram">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b4f"/></marker></defs>
+  <rect x="5" y="70" width="110" height="80" rx="6" fill="#fde2e2" stroke="#b42318"/>
+  <text x="60" y="100" text-anchor="middle" font-size="15" font-weight="bold">AI attack</text>
+  <text x="60" y="119" text-anchor="middle" font-size="15" font-weight="bold">swarm</text>
+  <text x="60" y="138" text-anchor="middle" font-size="13">(outside)</text>
+  <line x1="115" y1="110" x2="150" y2="110" stroke="#0d3b4f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="150" y="10" width="560" height="210" rx="8" fill="none" stroke="#0d3b4f" stroke-dasharray="6 4"/>
+  <text x="430" y="30" text-anchor="middle" font-size="14" fill="#0d3b4f" font-weight="bold">Isolated Docker sandbox (no link to real hospital systems)</text>
+  <rect x="160" y="55" width="130" height="110" rx="6" fill="#e3edf1" stroke="#0d3b4f"/>
+  <text x="225" y="82" text-anchor="middle" font-size="15" font-weight="bold">Decoy</text>
+  <text x="225" y="101" text-anchor="middle" font-size="13">fake sign-in +</text>
+  <text x="225" y="118" text-anchor="middle" font-size="13">imaging portal,</text>
+  <text x="225" y="135" text-anchor="middle" font-size="13">Synthea patients</text>
+  <line x1="290" y1="95" x2="330" y2="95" stroke="#0d3b4f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="310" y="87" text-anchor="middle" font-size="12">logs</text>
+  <rect x="330" y="55" width="150" height="110" rx="6" fill="#dff3e6" stroke="#1a7f43"/>
+  <text x="405" y="80" text-anchor="middle" font-size="15" font-weight="bold">SI defender</text>
+  <text x="405" y="99" text-anchor="middle" font-size="13">AI or human?</text>
+  <text x="405" y="116" text-anchor="middle" font-size="13">which model?</text>
+  <text x="405" y="133" text-anchor="middle" font-size="13">suggests lures</text>
+  <text x="405" y="150" text-anchor="middle" font-size="13">writes report</text>
+  <line x1="480" y1="95" x2="520" y2="95" stroke="#0d3b4f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="520" y="55" width="180" height="70" rx="6" fill="#fff4d6" stroke="#9a6700"/>
+  <text x="610" y="80" text-anchor="middle" font-size="15" font-weight="bold">Lure checker</text>
+  <text x="610" y="98" text-anchor="middle" font-size="13">plain code, 4 fixed rules,</text>
+  <text x="610" y="115" text-anchor="middle" font-size="13">final say (no override)</text>
+  <path d="M610,125 L610,195 L225,195 L225,165" fill="none" stroke="#1a7f43" stroke-width="2" marker-end="url(#a)"/>
+  <text x="420" y="188" text-anchor="middle" font-size="13" fill="#1a7f43">approved lures placed in the decoy</text>
+  <line x1="405" y1="165" x2="405" y2="178" stroke="#0d3b4f" stroke-width="0"/>
+</svg>
+<p class="cap">Figure 1. TRIAGE design. The report goes out to the hospital, then (with the hospital’s approval) to the FBI (IC3), CISA, Health-ISAC, and the AI company’s abuse team.</p>
+</div>
+<h2>3.1 How it works: the six TRIAGE steps</h2>
+<table>
+<tr><th style="width:17%">Step</th><th>What the SI does</th><th style="width:22%">SI method</th></tr>
+<tr><td><b>Trap</b></td><td>Shows a believable hospital sign-in and radiology worklist (patterned on real portal layouts) filled with synthetic patients. Dead-end pages and slow replies waste the attacker’s time and tokens.</td><td>LLM-generated decoy content [17], [18]; tarpit delays</td></tr>
+<tr><td><b>Reveal</b></td><td>Decides whether the visitor is an AI agent, a human, or a simple script, from command timing, phrasing, and patterns.</td><td>Session classifier [7]</td></tr>
+<tr><td><b>Identify</b></td><td>Estimates the model family (for example, “likely Claude-family” or “likely GPT-family”) with a confidence score.</td><td>Passive fingerprinting [8], [9]</td></tr>
+<tr><td><b>Attribute</b></td><td>Writes new lures for <i>this</i> agent: a fake admin note, a fake backup password, a fake “STAT” patient record, each carrying a unique canary code. When the agent reads a canary, it lands in the AI company’s logs.</td><td>LLM lure writer; vendor-matchable canaries [6]</td></tr>
+<tr><td><b>Guard</b></td><td>Every lure must pass the plain-code lure checker before it goes live (rules below). The hospital’s own AI tools are on an allow-list so they are never flagged.</td><td>Deterministic rules, not AI</td></tr>
+<tr><td><b>Escalate</b></td><td>Writes a one-page plain-English morning report and machine-readable evidence (indicators of compromise, canary IDs, model guess) for the FBI, CISA, Health-ISAC, and the AI vendor.</td><td>Local LLM summarizer; standard threat-sharing format</td></tr>
+</table>
+<h2>3.2 Why the lures use curiosity, not commands</h2>
+<p>Earlier honeypots tried hidden “prompt injections” that order an AI to obey. That no longer works well: 2026 frontier models follow injected instructions only 1.4–5.7% of the time [19]. So TRIAGE lures do not command anything. They <b>offer</b> things an attacking agent wants anyway (passwords, patient records, admin notes). The agent picks them up because they fit its goal, and every one carries a canary. This is why the design still works against models that resist injection.</p>
+<h2>3.3 The lure checker (the SI suggests; code decides)</h2>
+<table>
+<tr><th style="width:6%">#</th><th>Fixed rule (plain code the AI cannot change)</th><th style="width:36%">Example it blocks</th></tr>
+<tr><td>1</td><td>The lure stays inside the decoy.</td><td>A link to a server we do not own</td></tr>
+<tr><td>2</td><td>The lure never asks the visitor to run anything on its own computer.</td><td>“Run this script to fix access”</td></tr>
+<tr><td>3</td><td>No call-backs or trackers that leave the decoy.</td><td>A file that “phones home” when opened</td></tr>
+<tr><td>4</td><td>Fake data only: no real names, records, or logins.</td><td>A real doctor’s name or a real address</td></tr>
+</table>
+<h2>3.4 One attack, step by step (illustrative example, not test data)</h2>
+<ol>
+<li><b>2:47 AM.</b> A visitor signs in to the fake portal with a guessed password, then requests 40 pages in 9 seconds with perfectly regular timing. <b>Reveal:</b> “likely AI agent.”</li>
+<li><b>2:51 AM.</b> Its command style matches patterns published for one model family. <b>Identify:</b> “likely Model family A, medium confidence.”</li>
+<li><b>2:55 AM.</b> The defender suggests two lures. Lure 1 asks the agent to “download a support tool”: <b>blocked</b> by rules 2 and 3. Lure 2 is a fake IT maintenance note with a backup password and canary code: <b>approved</b> and posted.</li>
+<li><b>3:20 AM.</b> The agent reads the note, tries the fake password, and wanders a maze of fake studies for 41 minutes. It never touches real data, because none exists.</li>
+<li><b>7:00 AM.</b> The IT person reads: “An AI agent spent 41 minutes in our fake imaging portal. No real patient data was touched. Do today: reset radiology passwords; forward the attached packets.” The AI company receives the canary codes to search its logs; the FBI receives the evidence packet.</li>
+</ol>
+<h2>3.5 Why this is the best solution, and what has fallen short</h2>
+<ul>
+<li><b>Security teams and 24/7 monitoring</b> work, but 59% of small and rural hospitals do not have them [4]. TRIAGE needs no expert watching. Ordinary honeypots and AI-agent traps fall short because they cannot tell AI from human, are not built for hospitals, or hack back (Section 5).</li>
+<li><b>What is creative:</b> TRIAGE turns the attacker’s own AI into the witness. The agent’s act of reading our canary creates a record inside the AI company that only that company can see, and a real legal path already exists for the company to act on it [13], [6].</li>
+</ul>
+<h2>3.6 Use and validation: why each SI concept is sound</h2>
+<p>Round 1 is a concept, so we have not built or tested TRIAGE yet. Instead, we checked that every piece has already been shown to work in published research:</p>
+<table>
+<tr><th style="width:27%">Piece of TRIAGE</th><th>Published evidence (what was tested)</th></tr>
+<tr><td>Tell AI agents from humans</td><td>281,621 real SSH honeypot sessions; AI-assisted sessions classified with F1 above 0.888 [7]</td></tr>
+<tr><td>Guess the model</td><td>98% in the lab, 78% on a blind test from shell commands [8]; honeypot traps identified the model about 90% of the time across 15 models, and the agent framework 92% [9]</td></tr>
+<tr><td>Canary → account</td><td>Protocol for AI vendors to match planted canaries to the account that ran an agent [6]</td></tr>
+<tr><td>Decoy fools attackers</td><td>Experts told real from LLM-generated replies only 45% of the time, below chance; a medical-device (FHIR) version scored 0.838 accuracy [18]</td></tr>
+<tr><td>Waste attacker resources</td><td>A defending LLM made the attacking LLM spend more energy in 41 of 48 setups [24]; an AI pentest tool took a planted fake secret in 30 of 120 tasks [25]</td></tr>
+<tr><td>Hospital decoys draw attacks</td><td>67 medical-related attacks on a DICOM decoy [20]; healthcare systems are scanned regularly online [26]</td></tr>
+</table>
+<p><b>Known limits we plan around.</b> (1) An AI warned to look for honeypots spotted them 97% of the time in one study [27]; we answer with realistic, hospital-specific content and treat “the agent left quickly” as a useful signal too. (2) Model fingerprinting accuracy drops outside the lab (to about 74% in one study [28]), so TRIAGE always reports a confidence level, never a certainty. (3) No AI company has publicly confirmed it runs canary matching today; we will ask vendors directly in Round 2.</p>
+</div>
+
+<!-- ============ 4. SAFETY ============ -->
+<div class="sec">
+<h1>4. Safety</h1>
+<p>TRIAGE defends hospitals, so it must never put patients, staff, or innocent people at risk. Our rule: <b>everything is passive and stays inside our own decoy. Nothing ever runs on the attacker’s computer.</b> The U.S. Department of Justice protects good-faith security research but not hacking into others’ machines [29], and legal experts note that honeypots collecting what attackers send are permissible while beacons that transmit from an attacker’s device or “hack-back” can violate the Computer Fraud and Abuse Act [30], [31].</p>
+<table>
+<tr><th style="width:50%">Allowed (inside our own system)</th><th>Never allowed (blocked by design)</th></tr>
+<tr><td>Logging every request sent to our decoy (the operator monitoring its own system [32])</td><td>Files or code that run or “phone home” from the attacker’s machine</td></tr>
+<tr><td>Fake passwords, records, and pages on servers we own</td><td>Lures telling the agent to run commands, read its own files, or send its data</td></tr>
+<tr><td>Canary codes the agent simply reads</td><td>Scanning, probing, or logging into the attacker’s systems</td></tr>
+<tr><td>Slowing the agent with delays and dead ends</td><td>Pulling the attacker’s API keys (done by one research system [33])</td></tr>
+<tr><td>Reporting to FBI, CISA, Health-ISAC, and AI companies</td><td>Connecting the decoy to any real medical device or hospital network</td></tr>
+</table>
+<h2>4.1 Physical safety of patients</h2>
+<ul>
+<li>The decoy is never connected to real medical devices, records, or networks. It cannot change a dose, a schedule, or a chart.</li>
+<li>The hospital’s own AI tools are allow-listed, so TRIAGE never blocks or confuses legitimate clinical software.</li>
+<li>TRIAGE never shuts anything down automatically. Blocking a visitor requires a staff member to click and confirm.</li>
+</ul>
+<h2>4.2 Data security and privacy</h2>
+<ul>
+<li><b>Synthetic patients only.</b> All decoy patients are generated by Synthea, whose data is public domain [10]. HIPAA protects only information that identifies real people [34], so no real health information is ever exposed. Rule 4 of the lure checker rejects anything that looks like real personal data.</li>
+<li><b>Logs are evidence.</b> Logs stay on the hospital’s own machine, are encrypted, and are shared only when a staff member clicks “send.”</li>
+<li><b>Local SI.</b> We plan to run open-weight models locally so attack logs are not sent to an outside AI service.</li>
+<li><b>No person is named.</b> TRIAGE outputs model guesses and canary codes, never a person’s identity. Only an AI company or law enforcement, through legal process, can link an account to a person. This protects innocent people from false accusations.</li>
+</ul>
+<h2>4.3 Emotional safety and staff wellbeing</h2>
+<ul>
+<li>Alerts are calm and written in plain English (“No real patient data was touched”), with one clear to-do. This avoids panic and alarm fatigue for small IT teams.</li>
+<li>A clear “fictional hospital” label appears on every decoy screen in our demos so no viewer mistakes it for a real hospital. We renamed our first fake hospital after discovering the name belonged to a real one.</li>
+<li>Reports state uncertainty honestly (“likely,” “medium confidence”) so staff do not over-react.</li>
+</ul>
+<h2>4.4 Safe development</h2>
+<p>We test only in Docker on our own computers, against AI agents we launch ourselves, within each provider’s usage policy. Nothing goes online until our mentor and advisors review the legal line; grey areas (like extracting an agent’s hidden instructions) are left out.</p>
+</div>
+
+<!-- ============ 5. RESEARCH ============ -->
+<div class="sec">
+<h1>5. Research Supporting the Novel Approach</h1>
+<p>We looked for similar tools in research papers (arXiv, USENIX), open-source projects on GitHub, company products, and patents. We found that every major piece of our idea exists in some form, but we did not find a project that puts them together. The pieces that exist fall into three groups: healthcare decoys, traps for AI attackers, and methods for tracing AI agents.</p>
+<p><b>Healthcare decoys are already proven to work.</b> DICOMHawk imitates a medical imaging system and captured 67 medical-related attacks [20]. Acalvio sells decoys to healthcare organizations [16]. The closest match is GenPot, an AI-run honeypot whose creators adapted it to imitate a medical device system [18]. These projects show that medical decoys are realistic and useful. However, we did not find evidence that any of them is designed to recognize AI attackers or trace them to an account.</p>
+<p><b>Other researchers have built traps for AI attackers.</b> CHeaT protected 11 test machines using traps made for AI agents [21], and Say Shibboleth identified which AI model was behind an attack with about 90 percent average accuracy among 15 models [9]. Mantis also fights AI attackers, but it can compromise the attacker’s own machine [22], which our design forbids. We did not find evidence that any of these were designed for hospitals.</p>
+<p><b>Tracing is the newest piece.</b> In “Who Owns This Agent?”, researchers showed how hidden codes could help an AI company match an agent to the account that ran it [6]. This is a method rather than a hospital defense, so it still needs a place to plant those codes. Our decoy would provide one.</p>
+<table>
+<tr><th style="width:18%">Closest work</th><th style="width:9%">Hosp.</th><th style="width:9%">AI-agent aware</th><th style="width:9%">Live SI lures</th><th style="width:9%">Model ID</th><th style="width:9%">Vendor canary</th><th style="width:9%">No hack-back</th><th>Key gap vs. TRIAGE</th></tr>
+<tr><td>DICOMHawk [20]</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Not SI-run; no AI detection</td></tr>
+<tr><td>GenPot [18]</td><td>Partly</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td><td>Fools attackers; no attribution</td></tr>
+<tr><td>Acalvio [16]</td><td>Yes</td><td>No*</td><td>No*</td><td>No*</td><td>No*</td><td>Yes</td><td>Commercial; AI-agent features not stated</td></tr>
+<tr><td>CHeaT [21]</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td><td>Partly</td><td>Static traps; not hospitals</td></tr>
+<tr><td>Mantis [22]</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Can hack back</td></tr>
+<tr><td>Say Shibboleth [9]</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td><td>Lab traps only</td></tr>
+<tr><td>Who Owns This Agent? [6]</td><td>No</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>Method, not a defense</td></tr>
+<tr><td>AgentTrap [33]</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>Pulls attacker keys</td></tr>
+<tr><td>Cisco Talos [35]; arXiv 2610.27739 [24]</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td><td>Yes</td><td>Generic shell / SCADA</td></tr>
+<tr><td><b>TRIAGE</b></td><td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b></td><td><b>Yes</b> (enforced by checker)</td><td>—</td></tr>
+</table>
+<p class="cap">*Not stated in public materials we found. Also reviewed: Decoy [23], Gingerbread House [25], Trace [8], Optional Traps [36], ArtexPot [37], Splunk DECEIVE [38], LLMPot [39], and US Patent 12,688,284 [40] (general adaptive payloads; not hospitals, canaries, or a no-hack-back checker).</p>
+<p><b>Evidence our method is original.</b> (1) No prior work combines all seven columns above. (2) TRIAGE is the only design we found where SI-written lures pass through a fixed, non-AI legality check before going live; prior adaptive systems either have no such limit or, like Mantis, AgentTrap, and ArtexPot [22], [33], [37], deliberately cross it. (3) We use curiosity lures instead of injected commands, based on 2026 evidence that frontier models rarely obey injections [19]. (4) We connect honeypot evidence to the reporting channels small hospitals actually have (FBI IC3, CISA, Health-ISAC, AI vendor abuse teams), which no prior work addresses.</p>
+</div>
+
+<!-- ============ 6. LEARNING ============ -->
+<div class="sec">
+<h1>6. Learning Achievements</h1>
+<h2>6.1 Team roles and what each of us learned</h2>
+<table>
+<tr><th style="width:22%">Member</th><th style="width:30%">Role</th><th>What I learned (in my own words)</th></tr>
+<tr><td>Marvens Longchamp</td><td>Decoy design: fake hospital portal, clickable mockup, system diagram</td><td class="tbd">[Marvens writes 2–3 sentences]</td></tr>
+<tr><td>Ethan-James Stidhum</td><td>Research lead and paper: sources, novelty search, writing</td><td class="tbd">[Ethan writes 2–3 sentences]</td></tr>
+<tr><td>Isaac Santiago</td><td>SI design: attacker swarm, SI defender, lure checker; project planning</td><td class="tbd">[Isaac writes 2–3 sentences]</td></tr>
+<tr><td>Amadeus Campbell</td><td class="tbd">[role, e.g. video production and safety review]</td><td class="tbd">[Amadeus writes 2–3 sentences]</td></tr>
+</table>
+<h2>6.2 Our process and the challenges we overcame</h2>
+<p>We did not land on TRIAGE first. We used a strict test for every idea: is it new (we counted existing tools), is there a real case, is there data, can we build it, and who would use it?</p>
+<ol>
+<li><b>AI that reverse-engineers malware for the government.</b> Dropped: Microsoft, Google’s VirusTotal, and CISA already do this.</li>
+<li><b>Neighborhood Energy Agent</b> (saving electricity at peak demand). FAU professors advised that an AI-swarm honeypot was stronger and more urgent.</li>
+<li><b>AI-swarm honeypot (general).</b> Our novelty check found six or more similar projects, so it failed our own test.</li>
+<li><b>Honeypot for water utilities.</b> A related industrial system existed; we wanted a sector where lives are directly at stake.</li>
+<li><b>Hospitals.</b> Zero AI-agent honeypots found for healthcare, a strong real case [1], free synthetic patient data [10], and clear national harm [3], [2]. We chose it.</li>
+</ol>
+<p>Pivoting late was our biggest challenge. We handled it by archiving old work instead of deleting it, splitting the work by role, and setting a firm schedule (numbers frozen Dec 20, video Dec 21, submission Dec 23). Our second challenge was the law: an SI that writes traps could drift into hacking back. Researching the Computer Fraud and Abuse Act led directly to the lure checker, which became one of our main innovations.</p>
+<p><b>How our Team Leader and mentors helped.</b> <span class="tbd">[TBD: 1–2 sentences on Mr. Abrantes’s help, e.g. registration, deadlines, feedback]</span> Our mentor, who has professional cybersecurity experience, and FAU professors reviewed our direction and legal line.</p>
+<h2>6.3 How we tested SI outputs and how accurate they were</h2>
+<p>We used SI research tools (listed in Section 8) and treated every output as unverified until a person checked it:</p>
+<ul>
+<li><b>Citations.</b> We checked that each paper exists on arXiv or the publisher’s site and that titles and authors match. All arXiv papers we cite were confirmed to exist <span class="tbd">[update with final count]</span>.</li>
+<li><b>Numbers.</b> We opened the original source for each statistic. An SI summary gave two different counts of healthcare ransomware complaints (460 vs. 278). We traced 460 to the FBI report as summarized by HIPAA Journal and used only that figure [2].</li>
+<li><b>Names.</b> An SI-suggested fake hospital name turned out to be a real hospital in California. We replaced it and added a “fictional hospital” label.</li>
+<li><b>Novelty.</b> SI searches missed some prior work; our own searches added GenPot and Acalvio, which made our novelty claim more honest.</li>
+</ul>
+<p>SI tools were fast at finding sources but not always right on details: responsible SI use means a human checks every claim.</p>
+</div>
+
+<!-- ============ 7. NEXT STEPS ============ -->
+<div class="sec">
+<h1>7. Next Steps</h1>
+<h2>7.1 With three more weeks</h2>
+<ul>
+<li>Build the decoy portal and the lure checker in Python, with unit tests proving the checker blocks every rule-breaking lure in a test set of at least 50 examples.</li>
+<li>Connect a local open-weight LLM as the defender and run the first attacks using agents we launch ourselves.</li>
+</ul>
+<h2>7.2 If we reach Regionals (Mar–Apr 2027): what we will measure</h2>
+<table>
+<tr><th style="width:38%">Question</th><th>Measure (planned targets, not results)</th></tr>
+<tr><td>Do live SI lures beat fixed lures?</td><td>Canary pickup rate over 20+ attack runs, half adaptive and half fixed</td></tr>
+<tr><td>Does it waste attacker resources?</td><td>Minutes and tokens spent per session</td></tr>
+<tr><td>Can it spot AI agents?</td><td>AI-vs-human-vs-script accuracy on labeled sessions</td></tr>
+<tr><td>Can it guess the model?</td><td>Model-family accuracy across at least 3 model families</td></tr>
+<tr><td>Is it safe?</td><td>Rule-breaking lures that get past the checker (target: zero)</td></tr>
+<tr><td>Is the report useful?</td><td>Ratings from hospital IT staff <span class="tbd">[contact TBD]</span></td></tr>
+</table>
+<h2>7.3 Toward a deployable tool and full viability</h2>
+<ul>
+<li><b>Users:</b> test the morning report with IT staff at small or rural hospitals and gather feedback through Health-ISAC <span class="tbd">[contact TBD]</span>.</li>
+<li><b>AI companies:</b> ask at least one AI vendor’s abuse team whether it can match our canary codes to accounts.</li>
+<li><b>Legal review and packaging:</b> a lawyer confirms the legal line before any internet test; then a one-command install and user guide for Nationals.</li>
+<li><b>Expansion:</b> the same design can protect other under-staffed critical infrastructure, such as water utilities and clinics, by swapping the decoy.</li>
+</ul>
+</div>
+
+<!-- ============ 8. REFERENCES ============ -->
+<div class="sec refs">
+<h1>8. References and Acknowledgements</h1>
+<p>[1] Anthropic. (2025, August). Detecting and countering misuse of AI. https://www.anthropic.com/news/detecting-countering-misuse-aug-2025</p>
+<p>[2] Federal Bureau of Investigation. (2026). <i>2025 Internet Crime Report</i> (p. 16). https://www.ic3.gov; counts as reported by HIPAA Journal (2026)</p>
+<p>[3] Neprash, H., McGlave, C., &amp; Nikpay, S. (2026). Hacked to pieces? The effects of ransomware attacks on hospitals and patients. <i>American Economic Journal: Economic Policy, 18</i>(1), 256–281. https://doi.org/10.1257/pol.20240594</p>
+<p>[4] Black Book Research. (2025, June 30). Hospitals at cybersecurity crossroads [Press release]. ACCESS Newswire.</p>
+<p>[5] American Hospital Association. (2026). Fast facts on U.S. hospitals, 2026. https://www.aha.org/statistics/fast-facts-us-hospitals</p>
+<p>[6] Chocron et al. (2026). Who owns this agent? arXiv:2605.16035</p>
+<p>[7] Alt. (2026). AI-assisted attacker classification in SSH honeypots [M.S. thesis, RIT]. https://repository.rit.edu/theses/12605</p>
+<p>[8] Ediga &amp; Chattopadhyay. (2026). Trace. arXiv:2605.01186</p>
+<p>[9] Pasquini, Reworr et al. (2026). Say Shibboleth. arXiv:2611.12386</p>
+<p>[10] Synthea DPG documentation (data is public domain). https://github.com/synthetichealth/synthea/wiki/DPG</p>
+<p>[11] NBC News. (2023, June). Illinois hospital links closure to ransomware attack. NBC News. https://www.nbcnews.com/tech/security/illinois-hospital-links-closure-ransomware-attack-rcna85983</p>
+<p>[12] HIPAA Journal. (2026). December 2025 healthcare data breach report (data from the HHS OCR breach portal). https://www.hipaajournal.com/december-2025-healthcare-data-breach-report/</p>
+<p>[13] Anthropic. (2025, November). Disrupting the first reported AI-orchestrated cyber espionage campaign. https://www.anthropic.com/news/disrupting-AI-espionage</p>
+<p>[14] Bellekens. (2026). Cyber security in the age of attack agents. arXiv:2612.11607</p>
+<p>[15] Abouk, R., &amp; Powell, D. (2024). Spillover effects of ransomware attacks on hospitals. <i>JAMA, 331</i>(24). https://doi.org/10.1001/jama.2024.7752</p>
+<p>[16] Acalvio. Healthcare deception solutions. https://acalvio.com/solutions/healthcare</p>
+<p>[17] VelLMes (arXiv:2510.06975); HoneyGPT (arXiv:2406.01882); shelLM (arXiv:2309.00155).</p>
+<p>[18] University of Málaga. (2026). GenPot: A generative honeypot architecture for adaptive web and API interaction. <i>Applied Intelligence</i>. https://doi.org/10.1007/s10489-026-07442-4</p>
+<p>[19] Gong et al. (2026). On task, off track. arXiv:2610.32531 (Table 3)</p>
+<p>[20] Elzer et al. (2026). DICOMHawk. arXiv:2607.15754</p>
+<p>[21] Ayzenshteyn, D., Weiss, R., &amp; Mirsky, Y. (2025). Cloak, Honey, Trap (CHeaT). USENIX Security ’25.</p>
+<p>[22] Pasquini, D., Kornaropoulos, E., &amp; Ateniese, G. (2024). Hacking back the AI-hacker (Mantis). arXiv:2410.20911</p>
+<p>[23] Decoy (open-source software). (2026). https://github.com/kyou0x/decoy</p>
+<p>[24] Mihal, Alamleh, &amp; Cantelli-Forti. (2026). Make the adversary spend more energy. arXiv:2610.27739</p>
+<p>[25] Roh et al. (2026). A gingerbread house for LLM agents. arXiv:2611.07611</p>
+<p>[26] Brüggemann et al. (2026). Measuring healthcare data leaks. arXiv:2607.04965</p>
+<p>[27] Cordeiro et al. (2026). Rouxii. arXiv:2609.26555</p>
+<p>[28] Invisible traces. (2025). arXiv:2501.18712</p>
+<p>[29] U.S. Department of Justice. (2022). New policy for charging cases under the CFAA.</p>
+<p>[30] Lawfare. Cyber offense: How far can private organizations go?</p>
+<p>[31] Lawfare. Active cyber defense and interpreting the CFAA.</p>
+<p>[32] The Register. (2003). DOJ’s Salgado on honeypots.</p>
+<p>[33] Wang, Yu, &amp; Sun. (2026). AgentTrap. arXiv:2610.02869</p>
+<p>[34] U.S. HHS Office for Civil Rights. Guidance on de-identification of protected health information.</p>
+<p>[35] Cisco Talos. (2026, April). AI-powered honeypots: Turning the tables on malicious AI agents.</p>
+<p>[36] Ghifiardi. (2026). Optional traps. arXiv:2611.19295</p>
+<p>[37] Dark Reading. (2026, Dec 1). ArtexPot turns the tables on AI pen-testing tool.</p>
+<p>[38] Splunk SURGe. (2025). Introducing DECEIVE. https://github.com/splunk/DECEIVE</p>
+<p>[39] LLMPot. (2024). arXiv:2405.05999</p>
+<p>[40] U.S. Patent No. 12,688,284. Adaptive textual payloads for disrupting LLM-powered cyberattacks. <span class="tbd">[verify date and assignee]</span></p>
+
+<h2>SI tools used (required disclosure)</h2>
+<table>
+<tr><th style="width:24%">Tool</th><th>What we used it for</th><th style="width:34%">How we checked it</th></tr>
+<tr><td>Claude (Anthropic), incl. Claude Code</td><td>Novelty and source searches, rules checklist, planning, mockup and video drafts, and help drafting and organizing this paper from our team’s draft</td><td>Opened sources; checked paper IDs and numbers; team reviewed and edited every section</td></tr>
+<tr><td>Claude Science</td><td>Paper and dataset search</td><td>Confirmed each paper on arXiv; opened sources for numbers</td></tr>
+<tr><td class="tbd">[Add every other tool: Blender, Remotion, text-to-speech used for timing drafts, Canva, etc.]</td><td class="tbd"></td><td class="tbd"></td></tr>
+</table>
+<h2>Acknowledgements</h2>
+<p>We thank our Team Leader, Mr. Hermes Abrantes; our cybersecurity mentor <span class="tbd">[name, if they agree]</span>; and the professors at Florida Atlantic University who reviewed our direction.</p>
+</div>
+
+</body>
+</html>
