@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&HC8162116,1,0,0,0,100,100,0,0,3,18,0,2,200,200,70,1
+Style: Tag,Inter,24,&H00FFFFFF,&H00FFFFFF,&H00000000,&H801E26B3,1,0,0,0,100,100,0,0,3,10,0,9,40,40,150,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:07.00,Cap,,0,0,0,,Here's one attack. The swarm signs in…
+Dialogue: 0,0:00:07.00,0:00:14.00,Cap,,0,0,0,,…and starts reading imaging records. Every patient is fake.
+Dialogue: 0,0:00:14.00,0:00:21.00,Cap,,0,0,0,,The defender sees inhuman timing and command patterns.
+Dialogue: 0,0:00:21.00,0:00:28.00,Cap,,0,0,0,,Published research catches AI agents this way up to 98 percent of the time.
+Dialogue: 0,0:00:28.00,0:00:35.00,Cap,,0,0,0,,A fixed trap can't do this: the defender changes its bait to match what the attacker wants…
+Dialogue: 0,0:00:35.00,0:00:42.00,Cap,,0,0,0,,…a fake admin note with a one-of-a-kind code.
+Dialogue: 0,0:00:42.00,0:00:48.00,Cap,,0,0,0,,But AI doesn't get the last word. This lure would make the attacker run something on its own computer.
+Dialogue: 0,0:00:48.00,0:00:56.00,Cap,,0,0,0,,That's hacking back: blocked. The note is approved.
+Dialogue: 0,0:00:56.00,0:01:01.00,Cap,,0,0,0,,Not even our own IT person can override it.
+Dialogue: 0,0:01:01.00,0:01:08.00,Cap,,0,0,0,,The swarm takes the code with it. Now it's in the AI company's logs.
+Dialogue: 0,0:01:08.00,0:01:15.00,Cap,,0,0,0,,And every minute here is a minute not spent on a real hospital.
+Dialogue: 0,0:01:15.00,0:01:22.00,Cap,,0,0,0,,At seven, the hospital's IT person gets a plain-English report.
+Dialogue: 0,0:01:22.00,0:01:29.50,Cap,,0,0,0,,The AI company gets the codes to find the account. We never name anyone. They do, through legal process.
+Dialogue: 0,0:00:00.00,0:01:30.00,Tag,,0,0,0,,DRAFT  ·  Isaac records the final  ·  captions = planned narration
