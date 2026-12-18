@@ -12,3 +12,12 @@ python3 tile.py ../honeypot-storyboard-stills.jpg  # run from this folder; reads
 In a cloud container add `--browser-executable=<path to chrome-headless-shell>`.
 
 Remotion's free license covers teams of up to 3 people. We are 4, so check the license before using it for the final video.
+
+## Full video draft (Dec 18): `Round1` composition
+A 3:26 cut of storyboard v2 with a draft voice, captions and sound effects. Output: `honeypot-round1-video-draft.mp4` (project files, not in git).
+1. Images: `public/img/` = Blender renders without text (`../previs-blender/bare.py`) + the mockup stills from `out/`.
+2. Voice: `cd video && python voice.py` (Kokoro, same model as Isaac's demo-kit, voice `am_michael`). Writes `public/voice/*.wav` and word timings.
+3. Sound effects: `python video/sfx.py` (made in code, nothing downloaded).
+4. Render: `npx remotion render src/index.ts Round1 out.mp4`.
+
+**The AI voice is a timing draft.** The guidebook says video content must be made by the team. To swap in real voices, record each line in `video/script.json` as `public/voice/<id>.wav`, then update the durations in `src/video/voice.json` (captions use those word times).
