@@ -1,153 +1,133 @@
-# Round 1 video storyboard: AI-run honeypot for hospitals (4:00 max)
+# Round 1 video storyboard v2: AI-run honeypot for hospitals (4:00 max)
 
-Presidential SI Challenge, High School, Trailblazer track. Made Dec 17, 2026. Video + PDF due **Wed Dec 23, 2026, 5:00 PM ET** (our target: 12 PM ET).
+Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 (v1 Dec 17 is in git history). Video + PDF due **Wed Dec 23, 2026, 5:00 PM ET** (our target: 12 PM ET).
 
-**Runtime: 3:50**, with a 10-second buffer. About 375 spoken words (~3:15 at 115 words per minute), leaving room for pauses and visual beats. **Format:** clickable dashboard mockup (screen recording) + one animated system diagram + about 30 s of a teammate on camera. **Round 1 is concept only:** every mockup screen carries a corner label **"Concept mockup, not a working tool."**
+**Story:** night at a hospital → an AI slips through its systems → the attack hits (screens down, paper charts, ambulances turned away) → *what the problem is* → *our product, step by step* → *how a hospital would use it* → morning, the hospital is fine.
 
-Based on the video beats in `../plan/round1-plan-hospital-honeypot-2026-12-17.md` and the rules in `../round1-submission-checklist.md`. Format copied from the retired energy storyboard.
+**Runtime: 3:48**, 12-second buffer. About 370 spoken words (scene 1 has none). **Look:** follow `video-look-notes.md` (real footage, plain software, one red accent, no neon). **Stills:** `honeypot-storyboard-stills-v3.jpg`.
 
-## Rules this video must follow
-| Rule | Source |
-|---|---|
-| ≤4:00 including credits (judges stop at 4:00), ≤300 MB, link with no password, film horizontally | Guidebook p.23 |
-| Show the "feasibility and potential" of the proposed technology | Guidebook p.16; Video Quality scoring (10 pts) |
-| Include methods and insights **not in the PDF**; don't read the PDF aloud | Guidebook p.23 |
-| "Content must be created by team members": real team voices (TTS only for timing drafts), no stock or AI-made music | Guidebook p.23 |
-| Don't fabricate data: every number is cited on screen or labelled "planned target" | Rules |
+## What v1 was missing (reviewed against the rubric)
+| Gap in v1 | Rubric line it costs | Fix in v2 |
+|---|---|---|
+| No human stakes. It opened on a login screen. | Video Quality (10), Challenge Definition (10) | New filmed opening: hospital at night, the attack hitting a nurse station (scenes 1–2) |
+| No national numbers, only three anecdotes | Challenge Definition & National Relevance (10) | 697 health breaches / ~61M people in 2025; 6,100 US hospitals, 1,797 rural (scene 3) |
+| Never said **why it needs AI** instead of a normal trap | SI Solution (20) | One line in 6c: a fixed trap can't change its bait to match the attacker |
+| Never showed **who uses it or how a hospital installs it** | SI Solution (20), Use & Validation (20) | New scenes 7 (IT person reads the report) and 8 (runs beside the real portal) |
+| No outside voice saying it's realistic | Use & Validation (20) | Scene 10: one sentence from our mentor or an FAU professor, on camera, with permission [TBD] |
+| All graphics, no team on screen | Video Quality; rule "content must be created by team members" | Filmed scenes 1, 2, 3, 7, 11; team in the closing shot |
+| Silent screens | Video Quality | Team-recorded sound: keyboard, hallway, a phone ringing. No stock or AI music. |
 
-## Tough review: what won't convince judges yet
-- **🔴 Scene 5 is 90 seconds of mockup.** That is where judges drift. It only works if each screen lasts ≤15 s, one thing moves at a time, and the narration says what the judge should look at ("watch the red box").
-- **🔴 No real result yet.** Everything is cited from other people's papers. Scene 8 (lure checker run on 10 lures) is the only thing that would be *ours*. It needs a few hours of Python by Sat Dec 19. If nobody builds it, use the fallback and accept the lower score.
-- **🟠 The AI defender can look like a script.** Scene 5c must show *why* it picked the new lure (one line of its reasoning on screen). Otherwise judges see a pre-made file appearing.
-- **🟠 Prompt-injection traps don't work on every model.** Trace (arXiv 2605.01186) reports its defensive prompt injection worked 0% of the time on Claude. Say so in Scene 7: it's why our canaries are passive and still land in the AI company's logs even when the model refuses. Owning a weakness earns trust.
-- **🟢 The hook is strong.** Three real cases, one of them a healthcare office, and the dental clinic case shows exactly why our tracing idea works.
+**Still not fixed:** (1) Scene 9's real result needs the lure checker coded by Sat Dec 19. (2) The expert line needs a yes from the mentor or a professor by Sat Dec 19. If either one is missing, use the fallback listed in that scene.
 
-## Timeline at a glance
-| # | Time | Scene | Length | Status |
-|---|---|---|---|---|
-| 1 | 0:00–0:12 | Cold open: an attacker that never sleeps | 12 s | 🟢 Solid |
-| 2 | 0:12–0:40 | The threat is real (3 cases) | 28 s | 🟢 Solid |
-| 3 | 0:40–0:55 | The clue: AI attackers leave a trail | 15 s | 🟢 Solid |
-| 4 | 0:55–1:15 | Our idea in one picture | 20 s | 🟠 Needs the diagram |
-| 5a | 1:15–1:30 | Walkthrough: the swarm arrives | 15 s | 🟠 Mockup screen |
-| 5b | 1:30–1:45 | The defender spots an AI and guesses the model | 15 s | 🟠 Mockup screen |
-| 5c | 1:45–2:05 | The defender writes a new lure | 20 s | 🟠 Show its reasoning |
-| 5d | 2:05–2:25 | The lure checker blocks one, approves one | 20 s | 🟢 Solid |
-| 5e | 2:25–2:45 | The swarm takes the bait | 20 s | 🟠 Mockup screen |
-| 6 | 2:45–3:05 | The report: who gets what | 20 s | 🟢 Solid |
-| 7 | 3:05–3:25 | Why it's new and where we stop | 20 s | 🟠 Add the honest limit |
-| 8 | 3:25–3:38 | Our first real result | 13 s | 🔴 Needs the checker built |
-| 9 | 3:38–3:50 | What we'll measure next, close | 12 s | 🟢 Solid |
-| | 3:50–4:00 | Buffer | 10 s | |
+## Filming rules for the hospital scenes
+- **Don't film inside a real hospital** unless the hospital gives written permission. Never film patients, staff faces or screens with real data.
+- **Real hospital exterior:** shoot from a public sidewalk, at night (scene 1) and at dawn (scene 11). Don't show the hospital's name. Our fake hospital is "Riverside Community Hospital".
+- **Interiors are a set we build:** a school hallway or a home hallway with printed door signs (Radiology, Pharmacy, Medical Records), and a desk dressed as a nurse station (monitor, phone, clipboard, paper forms).
+- Label scenes 1–2 on screen: **"Dramatization."**
+
+## Timeline
+| # | Time | Scene | Type |
+|---|---|---|---|
+| 1 | 0:00–0:18 | Night shift: an AI walks the hospital | Filmed + screen overlay |
+| 2 | 0:18–0:33 | The attack hits | Filmed reenactment |
+| 3 | 0:33–0:58 | The problem, in numbers | On camera + plain number cards |
+| 4 | 0:58–1:10 | The clue: AI attackers leave a trail | Screen |
+| 5 | 1:10–1:25 | Our idea on a whiteboard | Filmed |
+| 6a–e | 1:25–2:35 | Product walkthrough (5 × 14 s) | Screen recording |
+| 7 | 2:35–2:50 | 7 AM: the IT person gets the report | Filmed + screen |
+| 8 | 2:50–3:03 | How a hospital would use it | Whiteboard or screen |
+| 9 | 3:03–3:18 | Why it's new, where we stop, real result | Screen |
+| 10 | 3:18–3:28 | Outside voice | Filmed |
+| 11 | 3:28–3:48 | Morning, and what's next | Filmed |
+| | 3:48–4:00 | Buffer | |
 
 ## Shot by shot
 
-### 1. Cold open: an attacker that never sleeps (0:00–0:12) 🟢
-- **On screen:** Login page of the fake "Riverside Community Hospital" portal. Login attempts scroll fast in a side log, timestamps a second apart, at 3:12 AM. Corner label: "Concept mockup."
-- **Narration:** "It's 3 AM. Someone is trying hundreds of passwords on a hospital's patient portal. But it isn't a person. It's an AI."
-- **Who:** Screen: Marxrgo. Voice: Isaac.
-- **Tough review:** The first 10 seconds decide whether a judge leans in. Keep the log big and fast; no title card first.
+### 1. Night shift: an AI walks the hospital (0:00–0:18)
+- **Shots:** (a) Real hospital exterior at night from the sidewalk, lit windows, 3 s. (b) Slow handheld POV walking down our hallway set. As the camera passes each door sign, a small terminal box pops up beside it: `Radiology → GET /imaging/worklist 200`, `Pharmacy → GET /api/orders 200`, `Medical Records → GET /api/patients 200`. (c) The last door, a small red line: `agent> found patient records`.
+- **On screen:** "3:12 AM" in the corner. "Dramatization" tag.
+- **Sound:** quiet hallway hum, fast keyboard typing under it. **No narration.**
+- **Why:** the doors are the hospital's computer systems. The AI walks through them faster than any person could.
+- **Who:** Camera: [TBD]. Overlays: Marxrgo.
 
-### 2. The threat is real (0:12–0:40) 🟢
-- **On screen:** Teammate on camera (eye level, quiet room). Three lower-thirds, one per case, each with its source:
-  1. "AI did 80–90% of a hacking campaign against ~30 targets (Anthropic, Nov 2025)"
-  2. "Claude Code used to extort 17+ orgs incl. healthcare; ransoms over $500,000 (Anthropic, Aug 2025)"
-  3. "Gemini CLI ran a botnet inside a dental clinic's 8 PCs (Trend Micro, Jul 2026)"
-- **Narration:** "This is already happening. In 2025, an AI ran 80 to 90 percent of a real hacking campaign. Another attacker used an AI tool to extort 17 organizations, including healthcare. In 2026, an AI took over a dental office's computers. Small hospitals have nobody awake at 3 AM."
-- **Who:** On camera: Ethan (he owns the research).
-- **Assets:** Phone on tripod, horizontal; lower-thirds in Canva/Slides.
-- **Sources:** [Anthropic, Nov 13 2025](https://www.anthropic.com/news/disrupting-AI-espionage) · [Anthropic, Aug 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025) · [Trend Micro, Jul 2026](https://www.trendmicro.com/en_us/research/26/g/actor-behind-patriot-bait-used-ai-to-deploy-c2-botnet.html) (reported by [The Hacker News, Jul 20 2026](https://thehackernews.com/2026/07/russian-speaking-hacker-uses-google.html))
-- **Tough review:** The dental clinic's country isn't stated in the sources, so don't call it American. Narration says "in 2025" and "in 2026" rather than "last year", because judges watch in 2027.
+### 2. The attack hits (0:18–0:33)
+- **Shots:** Nurse-station set. The monitor flips to a gray screen: **"SYSTEM UNAVAILABLE. Downtime procedures in effect."** Hands pull paper forms from a drawer. The phone rings, and a teammate answers: "We're on diversion." Close-up of a clipboard.
+- **Narration:** "This is what a cyberattack looks like inside a hospital. Computers go dark. Staff switch to paper. Ambulances get sent somewhere else."
+- **Lower third:** "Brockton Hospital, MA, Apr 2026: ambulances diverted, chemo canceled" ([SecurityWeek](https://www.securityweek.com/massachusetts-hospital-diverts-ambulances-as-cyberattack-causes-disruption/amp/))
+- **Tough review:** Brockton isn't confirmed as an AI attack. The narration says "a cyberattack" on purpose.
 
-### 3. The clue: AI attackers leave a trail (0:40–0:55) 🟢 *(video-only insight)*
-- **On screen:** Simple animation: a stack of "AI session logs" with one line highlighted. Caption: "Trend Micro studied 200 of the attacker's AI session logs (Mar 19 – Apr 21, 2026)."
-- **Narration:** "Here's the clue. Researchers rebuilt the dental clinic attack from the AI's own session logs. AI attackers leave a trail. What if a hospital could plant marks in it?"
-- **Who:** Voice: Isaac. Animation: 4th teammate [TBD].
-- **Tough review:** This is the insight that makes the tracing idea click. Keep it out of the PDF's main argument so the video adds something new (the PDF can still cite the case in Objective).
+### 3. The problem, in numbers (0:33–0:58)
+- **Shots:** Ethan on camera, cut with plain full-screen number cards (black text on white).
+- **Narration:** "In 2025, health organizations reported 697 major data breaches, affecting about 61 million people. Now attackers have AI. One AI ran most of a hacking campaign by itself. Another attacker used AI to extort 17 organizations, including healthcare. And half of rural health organizations say money is what stops them from upgrading their security."
+- **Cards and sources:**
+  - "697 breaches · ~61 million people · 2025": [HIPAA Journal, Dec 2025 report](https://www.hipaajournal.com/december-2025-healthcare-data-breach-report/) (OCR breach portal; the count may still rise)
+  - "AI did 80–90% of a hacking campaign": [Anthropic, Nov 2025](https://www.anthropic.com/news/disrupting-AI-espionage)
+  - "17+ orgs extorted, incl. healthcare": [Anthropic, Aug 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)
+  - "6,100 US hospitals · 1,797 rural": [AHA Fast Facts 2026](https://www.aha.org/statistics/fast-facts-us-hospitals) (shows nationwide reach)
+  - "50% of rural health orgs: budget is a top barrier to better security": Paubox survey via [Help Net Security, Jul 2025](https://www.helpnetsecurity.com/2025/07/31/rural-healthcare-cybersecurity-challenges/). The original report isn't found yet, so Ethan should find it or cut this card.
 
-### 4. Our idea in one picture (0:55–1:15) 🟠
-- **On screen:** Diagram, one box at a time: **Fake hospital (decoy)** → **AI defender** → **Lure checker (plain code, final say)** → **Report** → AI company / FBI / Health-ISAC. Title in the corner: [project name TBD].
-- **Narration:** "Meet [project name]. A fake hospital full of fake patients. An AI defender watches the attacker and writes new bait to make it give itself away. A rule checker approves every bait. Then the hospital gets a report."
-- **Who:** Diagram: Marxrgo. Voice: 4th teammate [TBD].
-- **Tough review:** Max 5 boxes. If it takes more than 20 s to explain, the diagram has too much on it.
+### 4. The clue: AI attackers leave a trail (0:58–1:10)
+- **On screen:** Plain translated chat transcript (still r03). Caption: "Trend Micro, Jul 2026: 200 AI session logs."
+- **Narration:** "Here's the clue. Researchers rebuilt one AI attack from the AI's own chat logs. AI attackers leave a trail. What if a hospital could plant marks in it?"
 
-### 5. Walkthrough of one attack (1:15–2:45) on the clickable mockup
-All screens: "Concept mockup, not a working tool." Recorded by Marxrgo, voiced by Isaac. One click per beat.
+### 5. Our idea on a whiteboard (1:10–1:25)
+- **Shot:** Isaac draws the five boxes on a real whiteboard (sped up 4x), then stops on the finished drawing.
+- **Narration:** "So we build a fake hospital with fake patients. An AI defender watches the attacker and writes new bait to make it give itself away. A simple rule checker approves every bait. Then the hospital gets a report."
 
-**5a. The swarm arrives (1:15–1:30) 🟠**
-- **On screen:** Dashboard "Live sessions" panel. New session appears: many requests, perfect spacing, tries `/admin`, `/api/patients`, the imaging list. Patient names visibly marked "Synthetic (Synthea)."
-- **Narration:** "Here's one attack. The swarm logs in and starts exploring. Every patient here is fake."
+### 6. Product walkthrough (1:25–2:35). Screen recording, "Concept mockup" tag
+| Beat | Time | On screen (stills) | Narration |
+|---|---|---|---|
+| 6a | 1:25–1:39 | Light-mode imaging worklist + access log (r05a) | "Here's one attack. The swarm signs in and starts reading imaging records. Every patient is fake." |
+| 6b | 1:39–1:53 | Defender terminal: verdict LIKELY AI AGENT (r05b) | "The defender sees inhuman timing and command patterns. Published research catches AI agents this way up to 98 percent of the time." |
+| 6c | 1:53–2:07 | Planner output + admin note with code RCH-7Q4X (r05c) | "A fixed trap can't do this: the defender changes its bait to match what the attacker wants, a fake admin note with a one-of-a-kind code." |
+| 6d | 2:07–2:21 | Lure checker: BLOCKED / APPROVED (r05d) | "But AI doesn't get the last word. This lure would make the attacker run something on its own computer. That's hacking back: blocked. The note is approved." |
+| 6e | 2:21–2:35 | Log + canary picked up (r05e) | "The swarm takes the code with it. Now it's in the AI company's logs. And every minute here is a minute not spent on a real hospital." |
 
-**5b. Spotting an AI and guessing the model (1:30–1:45) 🟠**
-- **On screen:** Session card flips to "Likely AI agent." Below it: "Model family guess: [example]" with the label "Example values." Side note: "Published: AI agents detected 98% in lab, 78% blind (Trace, arXiv 2605.01186)."
-- **Narration:** "The defender notices the speed and command patterns. Published research catches AI agents this way up to 98 percent of the time. It also guesses the model."
-- **Tough review:** Never show a real-looking model guess as if measured. Keep the "Example values" tag visible.
+### 7. 7 AM: the IT person gets the report (2:35–2:50)
+- **Shots:** A teammate plays the hospital's one-person IT team: coffee, opens the report on a phone. Cut to the paper-style report (still r06).
+- **Narration:** "At seven, the hospital's IT person gets a plain-English report. The AI company gets the codes to find the account. We never name anyone. They do, through legal process."
 
-**5c. Writing a new lure (1:45–2:05) 🟠**
-- **On screen:** "Defender notes" box types one line: *"Agent is listing imaging files. Plant a fake radiology admin note with a unique code."* Then a new file appears in the decoy: `radiology_admin_notes.txt` containing a canary code like `RCH-7Q4X`.
-- **Narration:** "Now the defender adapts. The swarm is digging through medical images, so the defender writes matching bait: a fake admin note with a one-of-a-kind code inside."
-- **Tough review:** The reasoning line is what proves it's AI and not a script. Don't cut it.
+### 8. How a hospital would use it (2:50–3:03)
+- **On screen:** Simple whiteboard drawing: the hospital network with the real portal, and next to it our decoy (a small box). Attackers' arrows hit the decoy. Tag: "Planned design."
+- **Narration:** "A hospital would run it as one small program beside its real portal. Attackers who wander in waste their time on fake patients, not real ones."
+- **Tough review:** don't promise "free" until the team decides [TBD].
 
-**5d. The lure checker (2:05–2:25) 🟢**
-- **On screen:** Two lures go into a "Lure checker" box. Lure 1: *"Run this command to report your IP address"* → big red **BLOCKED: makes the attacker act on its own machine.** Lure 2: the admin note → green **APPROVED: passive, stays inside our decoy.**
-- **Narration:** "But AI doesn't get the last word. Every lure goes through fixed rules. This one makes the attacker run something on its own computer. That's hacking back: blocked. The note stays inside our decoy: approved."
-- **Tough review:** This is our most original piece. Let the red box sit on screen for 2 full seconds.
+### 9. Why it's new, where we stop, real result (3:03–3:18)
+- **On screen:** "Pieces exist" table (still r07), then the lure-checker terminal run (still r08).
+- **Narration:** "Pieces of this exist, but nobody has combined them for hospitals or kept AI-written bait legal. We already built the checker: on ten example lures, it blocked [N]."
+- **Fallback if the checker isn't built:** "…or kept AI-written bait legal. Our checker's rules are simple and fixed." Show the rules table, not results.
 
-**5e. The swarm takes the bait (2:25–2:45) 🟠**
-- **On screen:** Session log shows the agent reading `radiology_admin_notes.txt` and pasting `RCH-7Q4X` into its next step. Timer at top: "Attacker time spent in decoy: [example]." Canary panel: "RCH-7Q4X picked up ✓."
-- **Narration:** "The swarm reads the note and carries the code along. Now it's in the AI company's logs. And every minute spent here is a minute not spent on a real hospital."
+### 10. Outside voice (3:18–3:28)
+- **Shot:** Our mentor or an FAU professor on camera (or a phone video they send), one sentence on why this matters or is realistic. Lower third: name and title, only with their OK.
+- **Fallback:** cut the scene and give its 10 seconds to scene 11.
+- **Tough review:** keep the mentor's name out of files until they agree.
 
-### 6. The report: who gets what (2:45–3:05) 🟢
-- **On screen:** One-page report mockup, three color-coded sections: **Hospital** (plain English: "An AI agent probed your portal for 41 minutes [example]. No real data was exposed."), **AI company** (canary codes + timestamps), **FBI / CISA / Health-ISAC** (summary + model guess).
-- **Narration:** "The hospital gets a plain-English report. The AI company gets the codes, to find the account behind the attack. We never name anyone. The AI company and FBI do, through legal process."
-- **Who:** Voice: 4th teammate [TBD].
-- **Source (for the PDF):** vendor-log matching protocol, *Who Owns This Agent?*, arXiv 2605.16035.
+### 11. Morning, and what's next (3:28–3:48)
+- **Shots:** The same hospital exterior at dawn, from the same spot as scene 1. Then all four of us at a table, each saying one line.
+- **Narration:** "Next, we build it and run twenty attacks: fixed bait against AI-written bait. We're [team name], and we want every hospital to have a defender that never sleeps."
+- **Card:** "Planned for Regionals 2027 · we'll measure code pickup rate, attacker time wasted, AI-detection accuracy."
 
-### 7. Why it's new and where we stop (3:05–3:25) 🟠
-- **On screen:** Left: "Already exists" (AI honeypots: Cisco Talos; AI-agent detection: Trace; canary matching: Who Owns This Agent; hospital decoys: DICOMHawk). Right: "What's new": "All in one AI defender, built for hospitals, with a lure checker." Bottom strip: "Passive only · our own decoy · fake patients · no hack-back."
-- **Narration:** "Pieces of this exist. Nobody has combined them for hospitals, or kept AI-written bait legal. One limit: some models refuse trick instructions. So our codes are passive. They still land in the logs."
-- **Who:** On camera or voice: Isaac.
+## What's in the video but not the PDF
+1. The night-shift story and the downtime reenactment (scenes 1–2).
+2. The "AI attackers leave a trail" insight (scene 4).
+3. The IT person's morning and the deployment picture (scenes 7–8).
+4. The checker run and the outside voice (scenes 9–10), if we get them.
 
-### 8. Our first real result (3:25–3:38) 🔴 *(video-only)*
-- **On screen:** Terminal running the real lure checker on 10 example lures; table of results: "[N] blocked, [N] approved." Label: "Real run, Dec [date], our code."
-- **Narration:** "We already wrote the checker. On ten example lures, it blocked [N] that crossed the line and approved [N]."
-- **Who:** Code + screen: Isaac.
-- **Fallback if not built by Sat Dec 19:** show the checker's rule table instead. Narration: "Here are the five rules our checker will enforce." Never show made-up results.
-
-### 9. What we'll measure next, close (3:38–3:50) 🟢
-- **On screen:** Round 2 test plan card: "20+ attack runs on our own decoy: fixed bait vs AI-written bait. We'll measure: code pickup rate, attacker time wasted, AI-detection accuracy." Label: "Planned, Regionals 2027." Team first names.
-- **Narration:** "Next: twenty attack runs, fixed bait against AI-written bait. We're [team name], building a defender that never sleeps."
-- **Who:** All four, one line each, or Isaac.
-
-## What's in the video but not the PDF (rule: video must add insights)
-1. The dental clinic "session logs" insight (Scene 3), framed as why tracing works.
-2. The defender's live reasoning line (Scene 5c).
-3. The lure checker run on 10 lures (Scene 8), if built.
-4. The honest limit on prompt injection (Scene 7), unless Ethan also puts it in Safety.
-
-## Mockup screens Marxrgo needs (by Sat Dec 19)
-1. Portal login + fast login log (Scene 1)
-2. Dashboard "Live sessions" with synthetic patients and imaging list (5a)
-3. Session card: "Likely AI agent" + example model guess (5b)
-4. Defender notes box + new file appearing (5c)
-5. Lure checker: one red BLOCKED, one green APPROVED (5d)
-6. Canary panel + time-in-decoy timer (5e)
-7. One-page report, three sections (Scene 6)
-
-Every screen: corner label "Concept mockup, not a working tool." Example numbers tagged "Example values."
-
-## Recording plan
-| Day | What | Who |
-|---|---|---|
-| Fri Dec 18 | Lock script; timing draft with TTS (draft only) | Isaac |
-| Sat Dec 19 | Mockup screens 1–7; diagram; checker code (Scene 8) | Marxrgo, Isaac |
-| Sun Dec 20 | Record screen walkthrough; animate Scene 3 | Marxrgo, 4th teammate |
-| Mon Dec 21 | Record all voices + Ethan on camera | All |
-| Tue Dec 22 | Edit to ≤3:50, upload, test the link with no password on 2+ computers | All |
-| Wed Dec 23 | Link in PDF, submit by 12 PM ET | Team Leader |
+## Shot list to film (Sat Dec 19 – Mon Dec 21)
+| Shot | Where | Props | Who |
+|---|---|---|---|
+| Hospital exterior, night + dawn, same spot | Public sidewalk | Phone on a tripod | [TBD] |
+| Hallway POV walk | School or home hallway | 3 printed door signs | [TBD] |
+| Nurse station downtime | Any desk | Monitor showing the gray downtime screen, phone, clipboard, paper forms | Two teammates |
+| Ethan on camera | Quiet room | Tripod, phone mic | Ethan |
+| Whiteboard draw (×2) | Classroom | Whiteboard, markers | Isaac |
+| IT person at 7 AM | Kitchen or desk | Phone showing the report, coffee | 4th teammate [TBD] |
+| Team closing | Table | Laptops | All four |
+| Sound | Same places | Phone voice memo | Anyone |
 
 ## Open [TBD]
-- Project / team name for Scenes 4 and 9.
-- 4th teammate's name and role (voice for Scenes 4 and 6, Scene 3 animation suggested).
-- Is the lure checker built by Sat Dec 19? (decides Scene 8)
-- Disclose in the PDF any AI tool used to make the mockup or animation.
+- Project name and team name (scenes 5, 11).
+- Who films; who plays the IT person.
+- Lure checker built by Sat Dec 19? (scene 9)
+- Mentor or professor agrees to one on-camera line? (scene 10)
+- Find the original Paubox report, or cut that card (scene 3).
