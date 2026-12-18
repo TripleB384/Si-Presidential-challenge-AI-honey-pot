@@ -9,9 +9,9 @@ S = json.load(open("script.json")); voice = S["voice"]
 OUT = Path("../public/voice"); OUT.mkdir(parents=True, exist_ok=True)
 model = KModel(repo_id="hexgrad/Kokoro-82M", config=str(M / "config.json"), model=str(M / "kokoro-v1_0.pth")).eval()
 pipe = KPipeline(lang_code=voice[0], repo_id="hexgrad/Kokoro-82M", model=model)
-index = {}
+index = json.load(open(OUT / "voice.json")) if (OUT / "voice.json").exists() else {}
 for sc in S["scenes"]:
-    if not sc["say"]: continue
+    if not sc["say"] or (sc["id"] in index and (OUT / f"{sc['id']}.wav").exists()): continue
     chunks, words, off = [], [], 0.0
     for r in pipe(sc["say"], voice=str(M / f"voices/{voice}.pt"), speed=S["speed"]):
         a = r.audio.numpy(); glue = False

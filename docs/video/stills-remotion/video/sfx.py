@@ -64,3 +64,22 @@ w("birds", fade(amb, 1, 1.5))
 # Data "pickup" chime for the canary code
 t = T(0.8); w("pickup", 0.2 * sum(np.sin(2 * np.pi * f * t) * np.exp(-(t - d).clip(0) * 6) * (t >= d) for f, d in ((784, 0), (988, 0.08), (1175, 0.16))))
 print(sorted(p.name for p in OUT.iterdir()))
+# --- Dec 18 additions ---
+# Impact: low boom + noise crack
+t = T(1.4); boom = np.sin(2 * np.pi * (45 + 60 * np.exp(-t * 8)) * t) * np.exp(-t * 3.5)
+crack = band(rng.normal(size=t.size), 800, 8000) * np.exp(-t * 25)
+w("impact", norm(boom + 0.35 * norm(crack, 1), 0.8))
+# Digital glitch: bit-crushed noisy bursts
+t = T(0.9); g = np.zeros(t.size)
+for s0 in np.arange(0, 0.85, 0.07):
+    n = int(R * rng.uniform(0.02, 0.06)); i = int(s0 * R)
+    seg = np.sign(np.sin(2 * np.pi * rng.uniform(200, 2400) * np.arange(n) / R)) * rng.uniform(0.3, 1)
+    g[i:i + n] += np.round(seg * 4) / 4
+w("glitch", norm(g + 0.3 * rng.normal(size=t.size) * (g != 0), 0.35))
+# Marker on whiteboard: squeaky strokes
+t = T(0.7); mk = band(rng.normal(size=t.size), 1200, 5000) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) * np.sin(np.pi * t / t[-1])
+mk += 0.15 * np.sin(2 * np.pi * np.cumsum(2400 + 500 * np.sin(2 * np.pi * 3 * t)) / R) * np.sin(np.pi * t / t[-1])
+w("marker", norm(mk, 0.25))
+# Phone vibrating on a wooden desk
+t = T(0.6); vb = np.sign(np.sin(2 * np.pi * 160 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * 27 * t)) * np.minimum(1, t * 30) * np.minimum(1, (0.6 - t) * 30)
+w("vibrate", norm(band(vb + 0.2 * rng.normal(size=t.size), 80, 2500), 0.45))
