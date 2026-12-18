@@ -2,13 +2,22 @@
 
 Open `index.html` in any browser. Use **Next / Back** (or the arrow keys) to walk through one attack, matching storyboard scenes 6a–6e and 7.
 
-Three views:
-- **What the attacker sees:** the decoy "Riverside Community Hospital" portal. Plain, dated, light-mode hospital software on purpose. Every patient is made up.
-- **What the hospital sees:** the defender console. Left: the session "chart" and the defender's read. Middle: live activity and marked codes. Right: bait ideas from the AI, each stamped BLOCKED or APPROVED by the plain-code checker.
+v2 (Dec 18). Four views:
+- **Attacker sees, Sign-in:** built from real hospital remote-access pages (an "Authorized users only" banner, monitoring warning, help desk extension).
+- **Attacker sees, Worklist:** built from real PACS radiology worklists: a worklist tree with unread counts and a red STAT count, a dense study grid (priority, patient, MRN, accession, modality, study, location, images, status, lock), and a preview pane with images, priors and notes. Hospital name **Wrenfield Medical Center** is made up (v1's "Riverside Community Hospital" is a real hospital in California). Colors are our own slate and teal.
+- **Hospital sees, Defender:** one plain sentence on top saying what's happening, a numbered timeline, four questions an IT person asks (Is it an AI? Are real patients at risk? How long has it been stuck here? Has it taken a marked code?), a plain-English activity feed (raw log lines behind a toggle), and bait ideas stamped BLOCKED or APPROVED by the checker.
 - **Morning report:** the plain-English report the IT person reads at 7 AM, and who gets what (AI company, FBI/CISA, Health-ISAC).
 
-Deep links for screen recording: `index.html?step=4` (steps 1–6), add `&view=decoy`, `console` or `report`.
+Deep links for screen recording: `index.html?step=4` (steps 1–7), add `&view=login`, `decoy`, `console` or `report`; `&raw=1` shows raw log lines.
 
 Rules followed (`docs/video/video-look-notes.md`): light mode, no neon, one red accent, one small "Concept mockup" tag. All times and counts are **example data**; the only real numbers are cited (Trace, arXiv 2605.01186).
 
 Fonts: Public Sans (used by the U.S. Web Design System) and IBM Plex Mono for log lines. Both load from Google Fonts; without internet the page falls back to system fonts.
+
+## Real portals we based the decoy on
+- PACS worklist pane, counts and STAT count: [Synapse web help](https://pacs.wh.org.au/WebHelp5/Languages/en-US/Content/HTML/Worklist_Page_Features.htm)
+- Worklist columns, status and priority values: [eRAD PACS help](https://helpserver.erad.com/links/PB/Server/ru_RU/8.0.6/Help/worklists/worklist_tools/worklistcolumns.htm)
+- Priority badges, assignment and lock icons: [GE Workflow Manager overview (Children's Minnesota)](https://www.childrensmn.org/Departments/training/other/ge-etp-workflow-manager-universal-viewer-overview.pdf)
+- Sign-in banner wording: [Alberta Health Services Citrix gateway](https://aaa.albertahealthservices.ca/vpn/index-aaa.html)
+
+We copied layout patterns only, never a vendor's logo, name or colors.
