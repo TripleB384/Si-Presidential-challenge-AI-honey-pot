@@ -1,6 +1,6 @@
 # Decoy (owner: Marxrgo)
 
-Fake "Riverside Community Hospital" that AI attack swarms break into. Runs **only in Docker on our own machines** for Round 1.
+Fake "I-Spark Medical Center (fictional; was "Riverside Community Hospital", which is a real hospital)" that AI attack swarms break into. Runs **only in Docker on our own machines** for Round 1.
 
 - Patient-portal login + staff portal
 - Fake imaging (DICOM) study list

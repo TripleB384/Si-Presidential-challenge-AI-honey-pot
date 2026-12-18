@@ -4,7 +4,7 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 
 **Story:** night at a hospital → an AI slips through its systems → the attack hits (screens down, paper charts, ambulances turned away) → *what the problem is* → *our product, step by step* → *how a hospital would use it* → morning, the hospital is fine.
 
-**Runtime: 3:48**, 12-second buffer. About 370 spoken words (scene 1 has none). **Look:** follow `video-look-notes.md` (real footage, plain software, one red accent, no neon). **Stills:** `honeypot-storyboard-stills-v5.jpg` (filmed scenes previewed as Blender renders with realistic buildings and objects; see `previs-blender/`).
+**Runtime: 3:53**, 7-second buffer (beat 6d+ added Dec 18; the Dec 18 draft edit runs 3:26, so there is room). About 370 spoken words (scene 1 has none). **Look:** follow `video-look-notes.md` (real footage, plain software, one red accent, no neon). **Stills:** `honeypot-storyboard-stills-v5.jpg` (filmed scenes previewed as Blender renders with realistic buildings and objects; see `previs-blender/`).
 
 ## What v1 was missing (reviewed against the rubric)
 | Gap in v1 | Rubric line it costs | Fix in v2 |
@@ -21,7 +21,7 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 
 ## Filming rules for the hospital scenes
 - **Don't film inside a real hospital** unless the hospital gives written permission. Never film patients, staff faces or screens with real data.
-- **Real hospital exterior:** shoot from a public sidewalk, at night (scene 1) and at dawn (scene 11). Don't show the hospital's name. Our fake hospital is "Riverside Community Hospital".
+- **Real hospital exterior:** shoot from a public sidewalk, at night (scene 1) and at dawn (scene 11). Don't show the hospital's name. Our fake hospital is "I-Spark Medical Center" (renamed Dec 18: "Riverside Community Hospital" is a real hospital in California). Every screen carries a "Not a real hospital" strip.
 - **Interiors are a set we build:** a school hallway or a home hallway with printed door signs (Radiology, Pharmacy, Medical Records), and a desk dressed as a nurse station (monitor, phone, clipboard, paper forms).
 - Label scenes 1–2 on screen: **"Dramatization."**
 
@@ -33,7 +33,7 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 | 3 | 0:33–0:58 | The problem, in numbers | On camera + plain number cards |
 | 4 | 0:58–1:10 | The clue: AI attackers leave a trail | Screen |
 | 5 | 1:10–1:25 | Our idea on a whiteboard | Filmed |
-| 6a–e | 1:25–2:35 | Product walkthrough (5 × 14 s) | Screen recording |
+| 6a–e | 1:25–2:40 | Product walkthrough (5 × 14 s + one 5 s beat) | Screen recording of `mockup/index.html` |
 | 7 | 2:35–2:50 | 7 AM: the IT person gets the report | Filmed + screen |
 | 8 | 2:50–3:03 | How a hospital would use it | Whiteboard or screen |
 | 9 | 3:03–3:18 | Why it's new, where we stop, real result | Screen |
@@ -79,9 +79,10 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 |---|---|---|---|
 | 6a | 1:25–1:39 | Light-mode imaging worklist + access log (r05a) | "Here's one attack. The swarm signs in and starts reading imaging records. Every patient is fake." |
 | 6b | 1:39–1:53 | Defender terminal: verdict LIKELY AI AGENT (r05b) | "The defender sees inhuman timing and command patterns. Published research catches AI agents this way up to 98 percent of the time." |
-| 6c | 1:53–2:07 | Planner output + admin note with code RCH-7Q4X (r05c) | "A fixed trap can't do this: the defender changes its bait to match what the attacker wants, a fake admin note with a one-of-a-kind code." |
+| 6c | 1:53–2:07 | Planner output + admin note with code ISMC-7Q4X (r05c) | "A fixed trap can't do this: the defender changes its bait to match what the attacker wants, a fake admin note with a one-of-a-kind code." |
 | 6d | 2:07–2:21 | Lure checker: BLOCKED / APPROVED (r05d) | "But AI doesn't get the last word. This lure would make the attacker run something on its own computer. That's hacking back: blocked. The note is approved." |
-| 6e | 2:21–2:35 | Log + canary picked up (r05e) | "The swarm takes the code with it. Now it's in the AI company's logs. And every minute here is a minute not spent on a real hospital." |
+| 6d+ | 2:21–2:26 | IT person clicks **Edit bait** on the blocked idea, types a "run this" line, clicks **Run the checker**: still BLOCKED | "Not even our own IT person can override it." |
+| 6e | 2:26–2:40 | Log + canary picked up (r05e) | "The swarm takes the code with it. Now it's in the AI company's logs. And every minute here is a minute not spent on a real hospital." |
 
 ### 7. 7 AM: the IT person gets the report (2:35–2:50)
 - **Shots:** A teammate plays the hospital's one-person IT team: coffee, opens the report on a phone. Cut to the paper-style report (still r06).
@@ -131,3 +132,5 @@ Presidential SI Challenge, High School, Trailblazer track. v2 made Dec 18, 2026 
 - Lure checker built by Sat Dec 19? (scene 9)
 - Mentor or professor agrees to one on-camera line? (scene 10)
 - Find the original Paubox report, or cut that card (scene 3).
+
+**Dec 18 note:** later scenes shift 5 s later. Record scene 6 from the clickable mockup (`mockup/index.html`, Next/Back or `?step=N`).
