@@ -22,6 +22,7 @@ Our team's entry for the **Presidential SI Challenge 2026–27** (High School, T
 | What we actually submitted in Round 1 | [`round-1/submitted/`](round-1/submitted/) |
 | The Round 2 plan, schedule and test | [`round-2/PLAN.md`](round-2/PLAN.md) |
 | Who does what | [`round-2/JOBS.md`](round-2/JOBS.md) |
+| Which tools we use | [`round-2/STACK.md`](round-2/STACK.md) |
 | Sources and citations for the paper | [`docs/research/`](docs/research/) |
 | The safety and legal line | [Safety rules](#safety-rules-short-version) below, full version in [`round-1/plan/ai-swarm-honeypot-review-2026-12-17.md`](round-1/plan/ai-swarm-honeypot-review-2026-12-17.md) §2 |
 | The Round 1 video, storyboard and stills | [`round-1/video/`](round-1/video/) |
