@@ -7,6 +7,7 @@ Decided by Isaac on Dec 18, 2026:
 - **Models:** free open models only, run on our own laptops. No paid AI services.
 - **Repo:** live code at the top level; a frozen copy goes in `round-2/code-snapshot/` on Regionals day.
 - **Jobs:** not assigned yet. See [`JOBS.md`](JOBS.md).
+- **Tools:** see [`STACK.md`](STACK.md) (Kaggle notebook for the test, Python + FastAPI + Ollama, our bot plus OpenCode/Goose, scikit-learn + LLM defender, GitHub board, Google Slides).
 
 ## Key dates
 
