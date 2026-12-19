@@ -14,4 +14,6 @@
 
 Other splits Isaac considered for Amadeus: run the test data and charts only (Isaac keeps the bots), or do the talk and outreach (no coding).
 
+Setup for each job: [`TEAM-TOOLS.md`](TEAM-TOOLS.md).
+
 Every member needs a clear role: the paper's Learning Achievements section asks for each member's role and what they learned.
